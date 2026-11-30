@@ -11,6 +11,121 @@
   const yearEl = document.getElementById("current-year");
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
+  /* ---------- Hero: prova social + CTA WhatsApp ---------- */
+  const reviewsCount =
+    typeof reviews !== "undefined" && Array.isArray(reviews)
+      ? reviews.length
+      : typeof siteConfig !== "undefined"
+        ? siteConfig.reviewedProjectsCount
+        : null;
+
+  function getContactConfig() {
+    if (typeof siteConfig === "undefined") return {};
+    const c = siteConfig.contact || {};
+    const number = String(c.whatsappNumber || "")
+      .replace(/\D/g, "");
+    const email = String(c.email || "").replace(/^mailto:/i, "").trim();
+    const freelas99Url = c.freelas99Url || c.freelas99 || "";
+    const workanaUrl = c.workanaUrl || c.workana || "";
+    return {
+      whatsappNumber: number,
+      email,
+      freelas99Url,
+      workanaUrl,
+      whatsappQuoteMessage: c.whatsappQuoteMessage || "",
+      whatsappUrl: number ? `https://wa.me/${number}` : "",
+      emailUrl: email ? `mailto:${email}` : "",
+    };
+  }
+
+  function buildWhatsAppUrl(message) {
+    const { whatsappUrl } = getContactConfig();
+    if (!whatsappUrl) return "#";
+    if (!message) return whatsappUrl;
+    return `${whatsappUrl}?text=${encodeURIComponent(message)}`;
+  }
+
+  function markExternalLink(el) {
+    if (!el || !el.getAttribute) return;
+    const href = el.getAttribute("href") || "";
+    if (!/^https?:\/\//i.test(href)) return;
+    el.target = "_blank";
+    el.rel = "noopener noreferrer";
+  }
+
+  function enforceExternalLinkAttrs(root = document) {
+    root.querySelectorAll('a[href^="http://"], a[href^="https://"]').forEach(markExternalLink);
+  }
+
+  if (typeof siteConfig !== "undefined") {
+    const contact = getContactConfig();
+    const reviewedCountEl = document.getElementById("hero-reviewed-count");
+    if (reviewedCountEl && reviewsCount != null) {
+      reviewedCountEl.textContent = String(reviewsCount);
+    }
+
+    const quoteMessage = contact.whatsappQuoteMessage;
+    const heroCta = document.getElementById("hero-whatsapp-cta");
+    if (heroCta && quoteMessage) {
+      heroCta.href = buildWhatsAppUrl(quoteMessage);
+      markExternalLink(heroCta);
+    }
+
+    const contactWhatsapp = document.getElementById("contact-whatsapp-cta");
+    if (contactWhatsapp && quoteMessage) {
+      contactWhatsapp.href = buildWhatsAppUrl(quoteMessage);
+      markExternalLink(contactWhatsapp);
+    }
+
+    const fab = document.getElementById("whatsapp-fab");
+    if (fab && quoteMessage) {
+      fab.href = buildWhatsAppUrl(quoteMessage);
+      markExternalLink(fab);
+    }
+
+    const freelasLink = document.getElementById("testimonials-99freelas-link");
+    if (freelasLink && contact.freelas99Url) {
+      freelasLink.href = contact.freelas99Url;
+      markExternalLink(freelasLink);
+    }
+
+    document.querySelectorAll(".service-quote-link[data-service]").forEach((link) => {
+      const service = link.getAttribute("data-service");
+      if (!service) return;
+      link.href = buildWhatsAppUrl(`Olá Gabriel, quero orçar o serviço: ${service}`);
+      markExternalLink(link);
+    });
+
+    const processCfg = siteConfig.process || {};
+    document.querySelectorAll("[data-process-prazo]").forEach((el) => {
+      if (processCfg.firstVersionDeadline != null) {
+        el.textContent = String(processCfg.firstVersionDeadline);
+      }
+    });
+    document.querySelectorAll("[data-process-revisoes]").forEach((el) => {
+      if (processCfg.includedRevisions != null) {
+        el.textContent = String(processCfg.includedRevisions);
+      }
+    });
+
+    const aboutCfg = siteConfig.about || {};
+    document.querySelectorAll("[data-about-projects]").forEach((el) => {
+      if (aboutCfg.projectsDelivered != null) {
+        el.textContent = String(aboutCfg.projectsDelivered);
+      }
+    });
+    document.querySelectorAll("[data-about-rating]").forEach((el) => {
+      if (aboutCfg.rating != null) {
+        el.textContent = String(aboutCfg.rating);
+      }
+    });
+    document.querySelectorAll("[data-about-prazo]").forEach((el) => {
+      if (aboutCfg.deliveryDeadline != null) {
+        el.textContent = String(aboutCfg.deliveryDeadline);
+      }
+    });
+  }
+
   /* ---------- Header scroll ---------- */
   const header = document.getElementById("site-header");
   const onScroll = () => {
@@ -50,8 +165,8 @@
   /* ---------- Contato / footer links ---------- */
   const brandIcons = {
     freelas99: {
-      src: "assets/icons/99freelas.webp",
-      srcSm: "assets/icons/99freelas-sm.webp",
+      src: "/assets/icons/99freelas.webp",
+      srcSm: "/assets/icons/99freelas-sm.webp",
       width: 20,
       height: 20,
       alt: "Logo 99Freelas"
@@ -75,59 +190,74 @@
   function renderContactLinks() {
     const container = document.getElementById("contact-links");
     const footerSocial = document.getElementById("footer-social");
-    if (!container || typeof siteConfig === "undefined") return;
+    if (typeof siteConfig === "undefined") return;
 
-    const items = [
-      { key: "whatsapp", label: "WhatsApp", href: siteConfig.contact.whatsapp },
-      { key: "email", label: "E-mail", href: siteConfig.contact.email },
-      { key: "freelas99", label: "99Freelas", href: siteConfig.contact.freelas99 },
-      { key: "workana", label: "Workana", href: siteConfig.contact.workana }
+    const contact = getContactConfig();
+    if (container) container.innerHTML = "";
+    if (footerSocial) footerSocial.innerHTML = "";
+
+    if (container && contact.email) {
+      const emailLink = document.createElement("a");
+      emailLink.className = "contact-secondary-link contact-secondary-link--email";
+      emailLink.href = contact.emailUrl;
+      emailLink.innerHTML = `${contactIcons.email}<span></span>`;
+      emailLink.querySelector("span").textContent = contact.email;
+      container.appendChild(emailLink);
+    }
+
+    if (container && contact.freelas99Url) {
+      const freelasLink = document.createElement("a");
+      freelasLink.className = "contact-secondary-link contact-secondary-link--freelas99";
+      freelasLink.href = contact.freelas99Url;
+      freelasLink.innerHTML = `${brandIconMarkup("freelas99")}<span>Perfil no 99Freelas</span>`;
+      markExternalLink(freelasLink);
+      container.appendChild(freelasLink);
+    }
+
+    const footerItems = [
+      { key: "whatsapp", label: "WhatsApp", href: buildWhatsAppUrl(contact.whatsappQuoteMessage) },
+      { key: "email", label: "E-mail", href: contact.emailUrl },
+      { key: "freelas99", label: "99Freelas", href: contact.freelas99Url },
     ];
 
-    container.innerHTML = "";
-    footerSocial.innerHTML = "";
-
-    items.forEach(({ key, label, href }) => {
-      const hasLink = Boolean(href && String(href).trim());
-      const iconHtml = brandIconMarkup(key);
-
-      const contactBtn = document.createElement(hasLink ? "a" : "span");
-      contactBtn.className = `contact-link contact-link--${key}${hasLink ? "" : " is-disabled"}`;
-      contactBtn.innerHTML = `${iconHtml}<span>${label}${hasLink ? "" : " (em breve)"}</span>`;
-      if (hasLink) {
-        contactBtn.href = href;
-        contactBtn.target = href.startsWith("mailto:") || href.startsWith("https://wa.me") ? "_self" : "_blank";
-        if (contactBtn.target === "_blank") contactBtn.rel = "noopener noreferrer";
-      } else {
-        contactBtn.setAttribute("aria-disabled", "true");
-        contactBtn.title = "Link ainda não configurado";
-      }
-      container.appendChild(contactBtn);
-
-      if (hasLink && footerSocial) {
-        // Rodapé: apenas ícones (WhatsApp, e-mail, 99Freelas)
-        if (key === "workana") return;
-
-        const foot = document.createElement("a");
-        foot.className = `footer-social-link footer-social-link--${key}`;
-        foot.href = href;
-        foot.setAttribute("aria-label", label);
-        foot.title = label;
-        foot.innerHTML = brandIconMarkup(key, { small: false });
-        if (!href.startsWith("mailto:") && !href.startsWith("https://wa.me")) {
-          foot.target = "_blank";
-          foot.rel = "noopener noreferrer";
-        }
-        footerSocial.appendChild(foot);
-      }
+    footerItems.forEach(({ key, label, href }) => {
+      if (!footerSocial || !href) return;
+      const foot = document.createElement("a");
+      foot.className = `footer-social-link footer-social-link--${key}`;
+      foot.href = href;
+      foot.setAttribute("aria-label", label);
+      foot.title = label;
+      foot.innerHTML = brandIconMarkup(key, { small: false }) || contactIcons[key] || "";
+      markExternalLink(foot);
+      footerSocial.appendChild(foot);
     });
   }
 
+  function setupWhatsappFab() {
+    const fab = document.getElementById("whatsapp-fab");
+    if (!fab) return;
+    const hero = document.getElementById("inicio");
+
+    const updateFab = () => {
+      const pastHero = hero ? hero.getBoundingClientRect().bottom <= 0 : window.scrollY > 24;
+      fab.hidden = !pastHero;
+      fab.classList.toggle("is-visible", pastHero);
+    };
+
+    updateFab();
+    window.addEventListener("scroll", updateFab, { passive: true });
+    window.addEventListener("resize", updateFab);
+  }
+
   /* ---------- Galeria de projetos ---------- */
-  const grid = document.getElementById("projects-grid");
-  const filtersEl = document.querySelector(".filters");
+  const isProjectsPage =
+    document.body.dataset.page === "projetos" ||
+    /\/projetos(\/|\/index\.html)?$/.test(window.location.pathname);
+  const isHomePage = !isProjectsPage;
+  const featuredRoot = document.getElementById("projects-featured");
+  const catalogRoot = document.getElementById("projects-catalog");
   const emptyEl = document.getElementById("projects-empty");
-  let activeCategory = "Todos";
+  const projectById = new Map();
 
   function escapeHtml(str) {
     return String(str)
@@ -138,156 +268,423 @@
       .replaceAll("'", "&#39;");
   }
 
-  function createProjectCard(project) {
-    const article = document.createElement("article");
-    article.className = "project-card reveal";
-    article.dataset.category = project.category;
-    article.dataset.orientation = project.orientation || "horizontal";
-    article.dataset.id = String(project.id);
+  function projectTitle(project) {
+    return project.titulo || project.title || "";
+  }
 
+  function projectOrientation(project) {
+    if (project.formato) return String(project.formato).toLowerCase();
+    return project.orientation || "horizontal";
+  }
+
+  function sortByOrdem(list) {
+    return [...list].sort((a, b) => {
+      const ordemA = Number(a.ordem ?? a.id);
+      const ordemB = Number(b.ordem ?? b.id);
+      if (ordemA !== ordemB) return ordemA - ordemB;
+      return Number(a.id) - Number(b.id);
+    });
+  }
+
+  function projectsByFormat(formato, source = projects) {
+    return sortByOrdem(
+      source.filter((project) => projectOrientation(project) === formato)
+    );
+  }
+
+  function openLinkedReview(reviewId) {
+    if (isProjectsPage) {
+      window.location.href = reviewId
+        ? `/#avaliacao-${reviewId}`
+        : "/#avaliacoes";
+      return;
+    }
+
+    const card = document.getElementById(`avaliacao-${reviewId}`);
+    const section = document.getElementById("avaliacoes");
+    if (section) {
+      section.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
+    }
+    if (!card) return;
+
+    window.setTimeout(() => {
+      card.scrollIntoView({
+        behavior: reducedMotion ? "auto" : "smooth",
+        inline: "center",
+        block: "nearest",
+      });
+      card.classList.add("is-highlighted");
+      window.setTimeout(() => card.classList.remove("is-highlighted"), 2200);
+    }, reducedMotion ? 0 : 280);
+  }
+
+  function openProjectVideo(project) {
+    if (window.VideoPlayer) window.VideoPlayer.open(project);
+  }
+
+  function createProjectCard(project, { detailed = false } = {}) {
+    const article = document.createElement("article");
+    const title = projectTitle(project);
+    const orientation = projectOrientation(project);
+    const formato = project.formato || (orientation === "vertical" ? "Vertical" : "Horizontal");
+    const categoria = project.categoria || project.category || "";
+    const descricao = project.descricao || project.description || "";
     const isPlaceholder = project.placeholder || !project.videoId;
-    const tools = (project.tools || [])
-      .map((t) => `<li>${escapeHtml(t)}</li>`)
-      .join("");
+    const width = orientation === "vertical" ? 540 : 960;
+    const height = orientation === "vertical" ? 960 : 540;
+
+    article.className = `project-card project-card--${orientation} reveal`;
+    article.dataset.id = String(project.id);
+    article.dataset.orientation = orientation;
+    article.setAttribute("role", "group");
+    article.setAttribute("aria-label", title);
+
+    const prazoHtml =
+      detailed && project.prazo && String(project.prazo).trim()
+        ? `<p class="project-prazo">${escapeHtml(project.prazo)}</p>`
+        : "";
+    const reviewHtml =
+      detailed && project.reviewId != null && project.reviewId !== ""
+        ? `<a class="project-review-seal" href="/#avaliacao-${escapeHtml(String(project.reviewId))}">★ 5.0 — avaliado pelo cliente</a>`
+        : "";
+    const tagsHtml = detailed
+      ? `<ul class="project-tags" aria-label="Categoria e formato">
+          <li>${escapeHtml(categoria)}</li>
+          <li>${escapeHtml(formato)}</li>
+        </ul>`
+      : `<p class="project-category">${escapeHtml(categoria)}</p>`;
 
     article.innerHTML = `
-      <button type="button" class="project-thumb" aria-label="Abrir vídeo: ${escapeHtml(project.title)}">
-        <img
-          src="${escapeHtml(project.thumbnail)}"
-          alt="Thumbnail do projeto ${escapeHtml(project.title)}"
-          loading="lazy"
-          decoding="async"
-          width="${project.orientation === "vertical" ? 540 : 960}"
-          height="${project.orientation === "vertical" ? 960 : 540}"
-        />
-        <span class="project-thumb-overlay">
-          <span class="play-btn" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5L8 5.5z"/></svg>
+      <div class="project-media">
+        <button type="button" class="project-play" aria-label="Abrir vídeo: ${escapeHtml(title)}">
+          <img
+            class="project-poster"
+            src="${escapeHtml(project.thumbnail)}"
+            alt="Thumbnail do projeto ${escapeHtml(title)}"
+            loading="lazy"
+            decoding="async"
+            width="${width}"
+            height="${height}"
+          />
+          <span class="project-thumb-overlay">
+            <span class="play-btn" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5L8 5.5z"/></svg>
+            </span>
           </span>
-        </span>
-        ${isPlaceholder ? '<span class="project-badge placeholder">Placeholder</span>' : ""}
-      </button>
-      <div class="project-body">
-        <p class="project-category">${escapeHtml(project.category)}</p>
-        <h3 class="project-title">${escapeHtml(project.title)}</h3>
-        <p class="project-desc">${escapeHtml(project.description)}</p>
-        <ul class="project-tools">${tools}</ul>
-        <button type="button" class="btn btn-ghost project-action">
-          ${isPlaceholder ? "Ver detalhes" : "Assistir"}
+          ${isPlaceholder ? '<span class="project-badge placeholder">Placeholder</span>' : ""}
         </button>
+      </div>
+      <div class="project-body">
+        <h3 class="project-title">${escapeHtml(title)}</h3>
+        ${tagsHtml}
+        <p class="project-desc">${escapeHtml(descricao)}</p>
+        ${prazoHtml}
+        ${reviewHtml}
       </div>
     `;
 
-    const open = () => {
-      if (window.VideoPlayer) window.VideoPlayer.open(project);
-    };
-
-    article.querySelector(".project-thumb").addEventListener("click", open);
-    article.querySelector(".project-action").addEventListener("click", open);
+    article.querySelector(".project-play")?.addEventListener("click", () => {
+      openProjectVideo(project);
+    });
 
     return article;
   }
 
-  function createClientGroup(client, groupProjects) {
-    const section = document.createElement("section");
-    section.className = "client-group reveal";
-    section.setAttribute("aria-label", `Vídeos do cliente ${client}`);
+  function appendFormatBlocks(container, list, { detailed = false, showTitles = false } = {}) {
+    const horizontal = projectsByFormat("horizontal", list);
+    const vertical = projectsByFormat("vertical", list);
 
-    const count = groupProjects.length;
-    section.innerHTML = `
-      <header class="client-group-header">
-        <div>
-          <p class="client-group-kicker">Cliente</p>
-          <h3 class="client-group-name">${escapeHtml(client)}</h3>
-        </div>
-        <p class="client-group-count">${count} vídeos</p>
-      </header>
-      <div class="client-group-grid"></div>
-    `;
+    const appendBlock = (key, title, items) => {
+      if (!items.length) return;
+      const block = document.createElement("div");
+      block.className = `projects-block projects-block--${key} reveal`;
+      if (showTitles) {
+        const heading = document.createElement("h3");
+        heading.className = "projects-block-title";
+        heading.textContent = title;
+        block.appendChild(heading);
+      }
+      const grid = document.createElement("div");
+      grid.className = `projects-grid projects-grid--${key}`;
+      items.forEach((project) => grid.appendChild(createProjectCard(project, { detailed })));
+      block.appendChild(grid);
+      container.appendChild(block);
+    };
 
-    const inner = section.querySelector(".client-group-grid");
-    groupProjects.forEach((project) => inner.appendChild(createProjectCard(project)));
-    return section;
+    appendBlock("horizontal", "YouTube e vídeos longos", horizontal);
+    appendBlock("vertical", "Reels, Shorts e TikTok", vertical);
   }
 
-  function renderFilters() {
-    if (!filtersEl || typeof categories === "undefined") return;
-    filtersEl.innerHTML = "";
+  function renderHomeProjects() {
+    if (!featuredRoot || typeof projects === "undefined") return;
+    featuredRoot.innerHTML = "";
+    projectById.clear();
+    projects.forEach((project) => projectById.set(String(project.id), project));
 
-    categories.forEach((cat, index) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = `filter-btn${index === 0 ? " is-active" : ""}`;
-      btn.textContent = cat;
-      btn.setAttribute("role", "tab");
-      btn.setAttribute("aria-selected", index === 0 ? "true" : "false");
-      btn.addEventListener("click", () => {
-        activeCategory = cat;
-        filtersEl.querySelectorAll(".filter-btn").forEach((el) => {
-          const active = el.textContent === cat;
-          el.classList.toggle("is-active", active);
-          el.setAttribute("aria-selected", String(active));
-        });
-        applyFilter();
-      });
-      filtersEl.appendChild(btn);
-    });
-  }
+    const featured = sortByOrdem(projects.filter((p) => p.destaque)).slice(0, 4);
+    appendFormatBlocks(featuredRoot, featured, { detailed: false, showTitles: false });
 
-  function applyFilter() {
-    if (!grid) return;
-    const cards = [...grid.querySelectorAll(".project-card")];
-    let visible = 0;
+    const viewAll = document.getElementById("projects-view-all");
+    if (viewAll) {
+      viewAll.href = "/projetos";
+      viewAll.textContent = `Ver todos os projetos (${projects.length})`;
+    }
 
-    cards.forEach((card) => {
-      const match =
-        activeCategory === "Todos" || card.dataset.category === activeCategory;
-      card.classList.toggle("is-hidden", !match);
-      if (match) visible += 1;
-    });
-
-    grid.querySelectorAll(".client-group").forEach((group) => {
-      const anyVisible = [...group.querySelectorAll(".project-card")].some(
-        (card) => !card.classList.contains("is-hidden")
-      );
-      group.classList.toggle("is-hidden", !anyVisible);
-    });
-
-    if (emptyEl) emptyEl.hidden = visible > 0;
+    if (emptyEl) emptyEl.hidden = featured.length > 0;
     observeReveals();
   }
 
+  function getCatalogFilterFromUrl() {
+    const value = new URLSearchParams(window.location.search).get("formato");
+    if (value === "vertical" || value === "horizontal") return value;
+    return "todos";
+  }
+
+  function setCatalogFilter(filter, { push = true } = {}) {
+    const url = new URL(window.location.href);
+    if (!filter || filter === "todos") url.searchParams.delete("formato");
+    else url.searchParams.set("formato", filter);
+    if (push) window.history.pushState({}, "", url);
+    else window.history.replaceState({}, "", url);
+    renderProjectsCatalog();
+  }
+
+  function renderProjectsCatalog() {
+    if (!catalogRoot || typeof projects === "undefined") return;
+    catalogRoot.innerHTML = "";
+    projectById.clear();
+    projects.forEach((project) => projectById.set(String(project.id), project));
+
+    const filter = getCatalogFilterFromUrl();
+    document.querySelectorAll(".projects-filter-btn").forEach((btn) => {
+      const active = btn.dataset.filter === filter;
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-selected", String(active));
+    });
+
+    let list = sortByOrdem(projects);
+    if (filter === "vertical" || filter === "horizontal") {
+      list = projectsByFormat(filter, projects);
+      const grid = document.createElement("div");
+      grid.className = `projects-grid projects-grid--${filter}`;
+      list.forEach((project) => grid.appendChild(createProjectCard(project, { detailed: true })));
+      catalogRoot.appendChild(grid);
+    } else {
+      appendFormatBlocks(catalogRoot, list, { detailed: true, showTitles: true });
+    }
+
+    if (emptyEl) emptyEl.hidden = list.length > 0;
+    observeReveals();
+  }
+
+  function setupProjectsFilters() {
+    const filters = document.getElementById("projects-filters");
+    if (!filters) return;
+
+    filters.querySelectorAll(".projects-filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        setCatalogFilter(btn.dataset.filter || "todos", { push: true });
+      });
+    });
+
+    window.addEventListener("popstate", () => renderProjectsCatalog());
+    setCatalogFilter(getCatalogFilterFromUrl(), { push: false });
+  }
+
+  function setupSiteNav() {
+    const projectsHref = isHomePage ? "#projetos" : "/projetos";
+    const homeHref = isHomePage ? "#inicio" : "/#inicio";
+
+    document.querySelectorAll('a[href="#projetos"], a[href="/projetos"], a[data-nav="projetos"]').forEach((link) => {
+      link.href = projectsHref;
+    });
+
+    if (!isHomePage) {
+      document.querySelectorAll(".brand[href='#inicio'], .brand[href='#']").forEach((link) => {
+        link.href = "/";
+      });
+      document.querySelectorAll('a[href="#inicio"]').forEach((link) => {
+        link.href = homeHref;
+      });
+      document.querySelectorAll('a[href="#avaliacoes"]').forEach((link) => {
+        link.href = "/#avaliacoes";
+      });
+      document.querySelectorAll('a[href="#servicos"]').forEach((link) => {
+        link.href = "/#servicos";
+      });
+      document.querySelectorAll('a[href="#como-funciona"]').forEach((link) => {
+        link.href = "/#como-funciona";
+      });
+      document.querySelectorAll('a[href="#sobre"]').forEach((link) => {
+        link.href = "/#sobre";
+      });
+      document.querySelectorAll('a[href="#contato"]').forEach((link) => {
+        link.href = "/#contato";
+      });
+    }
+
+    const pageCta = document.getElementById("projects-page-whatsapp");
+    if (pageCta && typeof siteConfig !== "undefined") {
+      const message =
+        siteConfig.contact?.whatsappQuoteMessage ||
+        "Olá Gabriel, vi seu portfólio e quero orçar uma edição de vídeo";
+      pageCta.href = buildWhatsAppUrl(message);
+      markExternalLink(pageCta);
+    }
+  }
+
   function renderProjects() {
-    if (!grid || typeof projects === "undefined") return;
-    grid.innerHTML = "";
+    if (isProjectsPage) {
+      setupProjectsFilters();
+      return;
+    }
+    renderHomeProjects();
+  }
 
-    const list = [...projects].sort((a, b) => {
-      if (Boolean(b.featured) !== Boolean(a.featured)) {
-        return Number(Boolean(b.featured)) - Number(Boolean(a.featured));
-      }
-      return Number(a.id) - Number(b.id);
+  /* ---------- Avaliações ---------- */
+  const STAR_PATH =
+    "M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9L12 2.5z";
+
+  function starsMarkup(nota) {
+    const count = Math.max(0, Math.min(5, Math.round(Number(nota) || 0)));
+    const svgs = Array.from({ length: count }, () =>
+      `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${STAR_PATH}"/></svg>`
+    ).join("");
+    return `<span class="stars" role="img" aria-label="Nota ${String(nota).replace(".", ",")} de 5 estrelas">${svgs}</span>`;
+  }
+
+  function reviewProjectIds(review) {
+    const ids = [];
+    if (Array.isArray(review.projetoIds)) {
+      review.projetoIds.forEach((id) => {
+        if (id != null && id !== "") ids.push(id);
+      });
+    }
+    if (review.projetoId != null && review.projetoId !== "") {
+      ids.push(review.projetoId);
+    }
+    return [...new Set(ids.map(String))];
+  }
+
+  function focusProjectCards(projectIds) {
+    const ids = (projectIds || []).map(String).filter(Boolean);
+    const cards = ids
+      .map((id) => document.querySelector(`.project-card[data-id="${id}"]`))
+      .filter(Boolean);
+    if (!cards.length) return null;
+
+    cards[0].scrollIntoView({
+      behavior: reducedMotion ? "auto" : "smooth",
+      block: "center",
+      inline: "nearest",
     });
+    cards.forEach((card) => card.classList.add("is-highlighted"));
+    window.setTimeout(() => {
+      cards.forEach((card) => card.classList.remove("is-highlighted"));
+    }, 2200);
 
-    list.forEach((project, index) => {
-      const sameClient =
-        project.client &&
-        index > 0 &&
-        list[index - 1].client === project.client;
-      if (sameClient) return;
+    return cards;
+  }
 
-      const groupProjects = project.client
-        ? list.filter((item) => item.client === project.client)
-        : [project];
+  function openLinkedProject(projectId) {
+    if (typeof projects === "undefined") return;
+    const project = projects.find((item) => String(item.id) === String(projectId));
+    if (!project) return;
 
-      if (project.client && groupProjects.length > 1) {
-        grid.appendChild(createClientGroup(project.client, groupProjects));
-        return;
-      }
+    const projectsSection = document.getElementById("projetos");
+    if (projectsSection) {
+      projectsSection.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
+    }
 
-      grid.appendChild(createProjectCard(project));
-    });
+    window.setTimeout(() => {
+      focusProjectCards([projectId]);
+      openProjectVideo(project);
+    }, reducedMotion ? 0 : 350);
+  }
 
-    applyFilter();
+  function openLinkedProjects(projectIds) {
+    const ids = (projectIds || []).map(String).filter(Boolean);
+    if (!ids.length) return;
+
+    if (ids.length === 1) {
+      openLinkedProject(ids[0]);
+      return;
+    }
+
+    const projectsSection = document.getElementById("projetos");
+    if (projectsSection) {
+      projectsSection.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
+    }
+
+    window.setTimeout(() => {
+      focusProjectCards(ids);
+      const first = projectById.get(ids[0]) || projects.find((item) => String(item.id) === ids[0]);
+      if (first) openProjectVideo(first);
+    }, reducedMotion ? 0 : 350);
+  }
+
+  function createReviewCard(review) {
+    const card = document.createElement("figure");
+    card.className = "testimonial-card reveal";
+    card.id = `avaliacao-${review.id}`;
+    card.dataset.reviewId = String(review.id);
+
+    const top = document.createElement("div");
+    top.className = "testimonial-top";
+    top.innerHTML = `${starsMarkup(review.nota)}<span class="testimonial-date">${review.data || ""}</span>`;
+
+    const title = document.createElement("h3");
+    title.className = "testimonial-title";
+    title.textContent = review.titulo || "";
+
+    const highlight = document.createElement("p");
+    highlight.className = "testimonial-highlight";
+    highlight.textContent = review.destaque || "";
+
+    const body = document.createElement("blockquote");
+    body.className = "testimonial-body";
+    body.textContent = review.texto || "";
+
+    const footer = document.createElement("figcaption");
+    footer.className = "testimonial-footer";
+
+    const verified = document.createElement("span");
+    verified.className = "testimonial-verified";
+    verified.innerHTML = `
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+        <circle cx="12" cy="12" r="9"></circle>
+        <path d="m8.5 12.2 2.2 2.2 4.8-4.8"></path>
+      </svg>
+      <span>Cliente verificado · ${review.plataforma || "99Freelas"}</span>
+    `;
+    footer.appendChild(verified);
+
+    const linkedIds = reviewProjectIds(review);
+    if (linkedIds.length) {
+      const link = document.createElement("button");
+      link.type = "button";
+      link.className = "testimonial-project-link";
+      link.textContent =
+        linkedIds.length > 1
+          ? "Ver os vídeos deste projeto"
+          : "Ver o vídeo deste projeto";
+      link.addEventListener("click", () => openLinkedProjects(linkedIds));
+      footer.appendChild(link);
+    }
+
+    card.append(top, title, highlight, body, footer);
+    return card;
+  }
+
+  function renderReviews() {
+    const track = document.getElementById("testimonials-track");
+    if (!track || typeof reviews === "undefined" || !Array.isArray(reviews)) return;
+
+    const countEl = document.getElementById("reviews-verified-count");
+    if (countEl) countEl.textContent = String(reviews.length);
+
+    track.innerHTML = "";
+    reviews.forEach((review) => track.appendChild(createReviewCard(review)));
   }
 
   /* ---------- IntersectionObserver reveals ---------- */
@@ -315,9 +712,20 @@
     nodes.forEach((el) => observer.observe(el));
   }
 
+  function highlightReviewFromHash() {
+    const match = window.location.hash.match(/^#avaliacao-(.+)$/);
+    if (!match || isProjectsPage) return;
+    const reviewId = match[1];
+    window.setTimeout(() => openLinkedReview(reviewId), 120);
+  }
+
   /* ---------- Init ---------- */
+  setupSiteNav();
   renderContactLinks();
-  renderFilters();
   renderProjects();
+  if (isHomePage) renderReviews();
+  setupWhatsappFab();
+  enforceExternalLinkAttrs();
   observeReveals();
+  highlightReviewFromHash();
 })();

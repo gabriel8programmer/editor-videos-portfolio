@@ -7,13 +7,15 @@ Site estático (HTML, CSS e JavaScript Vanilla) para apresentar trabalhos de edi
 ```text
 .
 ├── index.html
+├── projetos/index.html   ← /projetos
 ├── css/
 │   ├── style.css
 │   ├── components.css
 │   └── responsive.css
 ├── js/
 │   ├── main.js
-│   ├── projects.js      ← cadastro de projetos e contato
+│   ├── projects.js       ← cadastro de projetos e contato
+│   ├── reviews.js
 │   └── video-player.js
 ├── assets/images/
 ├── favicon.svg
@@ -43,33 +45,25 @@ Abra `http://localhost:5500` no navegador.
 ```javascript
 {
   id: 4,
-  title: "Título do projeto",
-  category: "Reels e Shorts", // deve existir em `categories`
-  description: "Descrição curta.",
+  titulo: "Título do projeto",
+  categoria: "Reels", // Anúncio | Reels | YouTube | Podcast
+  formato: "Vertical", // ou "Horizontal"
+  ordem: 10, // menor = aparece antes
+  destaque: false, // true = aparece na home (máx. 4)
+  descricao: "Objetivo do vídeo em 1 linha.",
+  prazo: null, // ex. "Entregue em 24h"
+  reviewId: null, // id em js/reviews.js
   thumbnail: "assets/images/meu-video.webp",
   videoType: "youtube",
   videoId: "ID_DO_YOUTUBE", // parte após v= ou youtu.be/
-  orientation: "vertical", // ou "horizontal"
   tools: ["CapCut", "Legendas"],
-  featured: true,
   placeholder: false
 }
 ```
 
 4. Se o vídeo ainda não estiver no YouTube, use `videoId: null` e `placeholder: true`.
 
-O grid e os filtros são gerados automaticamente a partir desse arquivo. Não é necessário editar o HTML.
-
-### Categorias disponíveis
-
-- Reels e Shorts
-- Vídeos Motivacionais
-- Publicidade e Produtos
-- Cortes de Podcasts
-- Conteúdo para YouTube
-- Outros Projetos
-
-Para criar uma categoria nova, inclua o nome em `categories` e use o mesmo texto em `category`.
+A home mostra só os destaques; a página `/projetos` lista todos com filtros por formato (`?formato=vertical` | `horizontal`).
 
 ## Configurar contato e domínio
 

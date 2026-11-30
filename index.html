@@ -32,9 +32,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="./css/style.css?v=5" />
-  <link rel="stylesheet" href="./css/components.css?v=5" />
-  <link rel="stylesheet" href="./css/responsive.css?v=5" />
+  <link rel="stylesheet" href="./css/style.css?v=28" />
+  <link rel="stylesheet" href="./css/components.css?v=28" />
+  <link rel="stylesheet" href="./css/responsive.css?v=28" />
 
   <script type="application/ld+json">
   {
@@ -58,7 +58,7 @@
   }
   </script>
 </head>
-<body>
+<body data-page="home">
   <a class="skip-link" href="#main">Pular para o conteúdo</a>
 
   <header class="site-header" id="site-header">
@@ -98,6 +98,7 @@
         <li><a href="#projetos">Projetos</a></li>
         <li><a href="#avaliacoes">Avaliações</a></li>
         <li><a href="#servicos">Serviços</a></li>
+        <li><a href="#como-funciona">Como funciona</a></li>
         <li><a href="#sobre">Sobre</a></li>
         <li><a href="#contato">Contato</a></li>
       </ul>
@@ -120,18 +121,57 @@
       </div>
 
       <div class="container hero-content">
-        <p class="hero-eyebrow reveal">Portfólio de edição audiovisual</p>
+        <p class="hero-eyebrow reveal">Editor de vídeo para criadores e marcas</p>
+        <!-- Opções de título: a = ativa; b e c ficam comentadas para troca rápida -->
         <h1 id="hero-title" class="hero-title reveal">
-          Transformo ideias e histórias em vídeos que prendem a atenção.
+          Vídeos editados com ritmo, capricho e entrega rápida.
         </h1>
+        <!--
+        <h1 id="hero-title" class="hero-title reveal">
+          Edição que segura o público até o último segundo.
+        </h1>
+        -->
+        <!--
+        <h1 id="hero-title" class="hero-title reveal">
+          Seu conteúdo editado com qualidade profissional e prazo curto.
+        </h1>
+        -->
         <p class="hero-subtitle reveal">
-          Editor de vídeos para Reels, TikTok, YouTube Shorts e conteúdos comerciais.
-          Edições criativas, dinâmicas e pensadas para cada projeto.
+          Edito vídeos para YouTube, Reels, TikTok e anúncios — com cortes no ritmo certo,
+          legendas animadas e atenção a cada detalhe.
         </p>
         <div class="hero-actions reveal">
-          <a class="btn btn-primary" href="#projetos">Ver meus trabalhos</a>
-          <a class="btn btn-secondary" href="#contato">Entre em contato</a>
+          <a
+            class="btn btn-primary"
+            id="hero-whatsapp-cta"
+            href="https://wa.me/5561995815904?text=Ol%C3%A1%20Gabriel%2C%20vi%20seu%20portf%C3%B3lio%20e%20quero%20or%C3%A7ar%20uma%20edi%C3%A7%C3%A3o%20de%20v%C3%ADdeo"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Quero orçar meu vídeo
+          </a>
+          <a class="btn btn-secondary" href="#projetos">Ver trabalhos</a>
         </div>
+
+        <a class="hero-proof reveal" href="#avaliacoes" aria-label="Ver avaliações no portfólio">
+          <span class="hero-proof-stars" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9L12 2.5z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9L12 2.5z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9L12 2.5z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9L12 2.5z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9L12 2.5z"/></svg>
+          </span>
+          <span class="hero-proof-text">
+            5.0 no 99Freelas
+            <span class="hero-proof-sep" aria-hidden="true">·</span>
+            <span id="hero-reviewed-count">4</span> projetos avaliados
+          </span>
+        </a>
+
+        <p class="hero-quote reveal">
+          “Superou o que eu pedi, entrega rápida e profissional.”
+          <span class="hero-quote-source">— Cliente 99Freelas</span>
+        </p>
       </div>
     </section>
 
@@ -139,40 +179,40 @@
       <div class="container">
         <header class="section-header reveal">
           <p class="section-eyebrow">Portfólio</p>
-          <h2 id="projetos-title" class="section-title">Projetos em destaque</h2>
+          <h2 id="projetos-title" class="section-title">Trabalhos recentes</h2>
           <p class="section-desc">
-            Uma seleção de edições em formatos verticais e horizontais.
-            Novos trabalhos entram aqui assim que forem publicados.
+            Uma seleção de edições para redes sociais, anúncios e YouTube.
           </p>
         </header>
 
-        <div class="filters reveal" role="tablist" aria-label="Filtrar projetos por categoria">
-          <!-- Preenchido via JS -->
-        </div>
-
-        <div class="projects-grid" id="projects-grid" aria-live="polite">
-          <!-- Preenchido via JS a partir de js/projects.js -->
+        <div class="projects-featured" id="projects-featured" aria-live="polite">
+          <!-- Destaques preenchidos via JS -->
         </div>
 
         <p class="projects-empty" id="projects-empty" hidden>
-          Nenhum projeto nesta categoria no momento.
+          Nenhum projeto em destaque no momento.
         </p>
+
+        <div class="projects-view-all-wrap reveal">
+          <a class="btn btn-secondary" id="projects-view-all" href="/projetos">Ver todos os projetos</a>
+        </div>
       </div>
     </section>
 
     <section class="section testimonials-section" id="avaliacoes" aria-labelledby="avaliacoes-title">
       <div class="container">
         <header class="section-header reveal">
-          <p class="section-eyebrow">Prova social</p>
-          <h2 id="avaliacoes-title" class="section-title">O que dizem meus clientes</h2>
+          <p class="section-eyebrow">Avaliações</p>
+          <h2 id="avaliacoes-title" class="section-title">Clientes satisfeitos, nota máxima em todos os projetos</h2>
           <p class="section-desc">
-            Avaliações reais de projetos de edição de vídeo concluídos pelo 99Freelas.
+            Avaliações reais de projetos de edição entregues pelo 99Freelas.
           </p>
         </header>
 
-        <div class="testimonials-grid">
-          <figure class="testimonial-card reveal">
-            <div class="testimonial-rating">
+        <div class="reviews-summary reveal" aria-label="Resumo das avaliações">
+          <div class="reviews-summary-score">
+            <p class="reviews-summary-grade">5.0</p>
+            <div class="reviews-summary-meta">
               <span class="stars" role="img" aria-label="Nota 5,0 de 5 estrelas">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9L12 2.5z"/></svg>
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9L12 2.5z"/></svg>
@@ -180,93 +220,43 @@
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9L12 2.5z"/></svg>
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9L12 2.5z"/></svg>
               </span>
-              <span class="rating-value">5,0</span>
+              <p class="reviews-summary-count">
+                <span id="reviews-verified-count">4</span> avaliações verificadas no 99Freelas
+              </p>
             </div>
-            <blockquote class="testimonial-quote">
-              <p>Pedi pra fazer um vídeo editado por IA. Profissional Foi rápido e atendeu todas as solicitações que fiz.</p>
-            </blockquote>
-            <figcaption class="testimonial-meta">
-              <span class="testimonial-project">Vídeo feito por IA para Instagram</span>
-              <span class="testimonial-source">Cliente do 99Freelas · Nov/2026</span>
-            </figcaption>
-          </figure>
-
-          <figure class="testimonial-card reveal">
-            <div class="testimonial-rating">
-              <span class="stars" role="img" aria-label="Nota 5,0 de 5 estrelas">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9L12 2.5z"/></svg>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9L12 2.5z"/></svg>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9L12 2.5z"/></svg>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9L12 2.5z"/></svg>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9L12 2.5z"/></svg>
-              </span>
-              <span class="rating-value">5,0</span>
-            </div>
-            <blockquote class="testimonial-quote">
-              <p>Entregou muito mais e MELHOR do que eu pedi. Trabalho IMPECÁVEL. Muito rápido e profissional. Super indico e com certeza realizarei outros trabalhos com o Gabriel.</p>
-            </blockquote>
-            <figcaption class="testimonial-meta">
-              <span class="testimonial-project">Edição ou criação de vídeos com IA a partir das imagens enviadas</span>
-              <span class="testimonial-source">Cliente do 99Freelas · Nov/2026</span>
-            </figcaption>
-          </figure>
-
-          <figure class="testimonial-card reveal">
-            <div class="testimonial-rating">
-              <span class="stars" role="img" aria-label="Nota 5,0 de 5 estrelas">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9L12 2.5z"/></svg>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9L12 2.5z"/></svg>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9L12 2.5z"/></svg>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9L12 2.5z"/></svg>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9L12 2.5z"/></svg>
-              </span>
-              <span class="rating-value">5,0</span>
-            </div>
-            <blockquote class="testimonial-quote">
-              <p>Profissional altamente competente e comprometido. Finalizou meu trabalho com muita rapidez e atentou a cada detalhe que eu precisava. Parabéns!</p>
-            </blockquote>
-            <figcaption class="testimonial-meta">
-              <span class="testimonial-project">Produção de 2 criativos em vídeo</span>
-              <span class="testimonial-source">Cliente do 99Freelas · Nov/2026</span>
-            </figcaption>
-          </figure>
-
-          <figure class="testimonial-card reveal">
-            <div class="testimonial-rating">
-              <span class="stars" role="img" aria-label="Nota 5,0 de 5 estrelas">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9L12 2.5z"/></svg>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9L12 2.5z"/></svg>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9L12 2.5z"/></svg>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9L12 2.5z"/></svg>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9L12 2.5z"/></svg>
-              </span>
-              <span class="rating-value">5,0</span>
-            </div>
-            <blockquote class="testimonial-quote">
-              <p>Parabéns ao Gariel, muito competente.</p>
-            </blockquote>
-            <figcaption class="testimonial-meta">
-              <span class="testimonial-project">Edição de vídeo promocional cinematográfico para banda marcial</span>
-              <span class="testimonial-source">Cliente do 99Freelas · Nov/2026</span>
-            </figcaption>
-          </figure>
+          </div>
+          <ul class="reviews-badges" aria-label="Pontos mais elogiados">
+            <li>Entrega rápida</li>
+            <li>Profissionalismo</li>
+            <li>Atenção aos detalhes</li>
+          </ul>
         </div>
 
-        <p class="testimonials-link reveal">
-          <a href="https://www.99freelas.com.br/user/Gabriel-programmer" target="_blank" rel="noopener noreferrer">
-            Ver todas as avaliações no perfil do 99Freelas →
+        <div class="testimonials-track" id="testimonials-track" aria-live="polite">
+          <!-- Preenchido via JS a partir de js/reviews.js -->
+        </div>
+
+        <div class="testimonials-actions reveal">
+          <a
+            class="btn btn-secondary"
+            id="testimonials-99freelas-link"
+            href="https://www.99freelas.com.br/user/Gabriel-programmer"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Ver todas as avaliações no 99Freelas
           </a>
-        </p>
+        </div>
       </div>
     </section>
 
     <section class="section services-section" id="servicos" aria-labelledby="servicos-title">
       <div class="container">
         <header class="section-header reveal">
-          <p class="section-eyebrow">O que eu faço</p>
-          <h2 id="servicos-title" class="section-title">Serviços</h2>
+          <p class="section-eyebrow">Serviços</p>
+          <h2 id="servicos-title" class="section-title">Como posso ajudar seu conteúdo</h2>
           <p class="section-desc">
-            Edições focadas em clareza, ritmo e apresentação visual — adaptadas ao formato de cada plataforma.
+            Escolha o formato que faz sentido para o seu objetivo — cada serviço já abre um orçamento no WhatsApp.
           </p>
         </header>
 
@@ -274,23 +264,25 @@
           <article class="service-card reveal">
             <div class="service-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-                <rect x="7" y="3" width="10" height="18" rx="2"/>
-                <path d="M10 7h4M10 17h4"/>
+                <rect x="3" y="6" width="14" height="12" rx="2"/>
+                <path d="M17 10l4-2v8l-4-2"/>
               </svg>
             </div>
-            <h3>Edição de Reels e Shorts</h3>
-            <p>Vídeos curtos e dinâmicos para redes sociais, com cortes precisos e ritmo envolvente.</p>
+            <h3>Edição para YouTube</h3>
+            <p>Vídeos longos com cortes dinâmicos, memes, efeitos sonoros e ritmo que mantém o público assistindo — ideal para canais de curiosidades, animação e entretenimento.</p>
+            <a class="service-quote-link" data-service="Edição para YouTube" href="#">Pedir orçamento</a>
           </article>
 
           <article class="service-card reveal">
             <div class="service-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-                <path d="M4 7h16M4 12h10M4 17h13"/>
-                <circle cx="18" cy="12" r="2"/>
+                <rect x="7" y="3" width="10" height="18" rx="2"/>
+                <path d="M10 7h4M10 17h4"/>
               </svg>
             </div>
-            <h3>Cortes de Podcasts</h3>
-            <p>Seleção de momentos, legendas animadas e efeitos para transformar conversas longas em cortes prontos para redes.</p>
+            <h3>Reels, Shorts e TikTok</h3>
+            <p>Vídeos curtos que prendem nos primeiros segundos, com cortes precisos e legendas animadas.</p>
+            <a class="service-quote-link" data-service="Reels, Shorts e TikTok" href="#">Pedir orçamento</a>
           </article>
 
           <article class="service-card reveal">
@@ -300,8 +292,21 @@
                 <path d="M4 12l8 4 8-4M4 16l8 4 8-4"/>
               </svg>
             </div>
-            <h3>Vídeos Publicitários</h3>
-            <p>Apresentação de produtos e serviços com edição criativa, legendas e recursos de IA quando fizer sentido.</p>
+            <h3>Vídeos para anúncios</h3>
+            <p>Criativos para apresentar seu produto ou serviço de forma clara e persuasiva, com apoio de IA quando faz sentido.</p>
+            <a class="service-quote-link" data-service="Vídeos para anúncios" href="#">Pedir orçamento</a>
+          </article>
+
+          <article class="service-card reveal">
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M4 7h16M4 12h10M4 17h13"/>
+                <circle cx="18" cy="12" r="2"/>
+              </svg>
+            </div>
+            <h3>Cortes de podcast</h3>
+            <p>Os melhores momentos do episódio transformados em clipes com legendas e dinamismo.</p>
+            <a class="service-quote-link" data-service="Cortes de podcast" href="#">Pedir orçamento</a>
           </article>
 
           <article class="service-card reveal">
@@ -310,19 +315,47 @@
                 <path d="M12 3l2.2 4.5L19 8.3l-3.5 3.4.8 4.8L12 14.5 7.7 16.5l.8-4.8L5 8.3l4.8-.8L12 3z"/>
               </svg>
             </div>
-            <h3>Vídeos Motivacionais</h3>
-            <p>Montagem, narrativa visual, música e legendas para conteúdos com impacto emocional.</p>
+            <h3>Vídeos motivacionais</h3>
+            <p>Narrativa visual, trilha e legendas pensadas para gerar emoção.</p>
+            <a class="service-quote-link" data-service="Vídeos motivacionais" href="#">Pedir orçamento</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section process-section" id="como-funciona" aria-labelledby="como-funciona-title">
+      <div class="container">
+        <header class="section-header reveal">
+          <p class="section-eyebrow">Processo</p>
+          <h2 id="como-funciona-title" class="section-title">Como funciona</h2>
+          <p class="section-desc">
+            Um fluxo direto, do briefing à entrega, para o vídeo sair no prazo e no formato certo.
+          </p>
+        </header>
+
+        <div class="process-grid">
+          <article class="process-card reveal">
+            <span class="process-step" aria-hidden="true">1</span>
+            <h3>Briefing</h3>
+            <p>Você me envia o material e me conta o objetivo do vídeo.</p>
           </article>
 
-          <article class="service-card reveal">
-            <div class="service-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-                <rect x="3" y="6" width="14" height="12" rx="2"/>
-                <path d="M17 10l4-2v8l-4-2"/>
-              </svg>
-            </div>
-            <h3>Edição para YouTube</h3>
-            <p>Cortes, organização, ajustes de áudio e efeitos visuais para vídeos horizontais e conteúdo de canal.</p>
+          <article class="process-card reveal">
+            <span class="process-step" aria-hidden="true">2</span>
+            <h3>Primeira versão</h3>
+            <p>Entrego uma primeira edição em até <span data-process-prazo>48h</span>.</p>
+          </article>
+
+          <article class="process-card reveal">
+            <span class="process-step" aria-hidden="true">3</span>
+            <h3>Ajustes</h3>
+            <p>Até <span data-process-revisoes>2</span> rodadas de revisão inclusas.</p>
+          </article>
+
+          <article class="process-card reveal">
+            <span class="process-step" aria-hidden="true">4</span>
+            <h3>Entrega final</h3>
+            <p>Arquivo pronto no formato ideal para cada plataforma.</p>
           </article>
         </div>
       </div>
@@ -345,26 +378,33 @@
 
         <div class="about-content reveal">
           <p class="section-eyebrow">Sobre mim</p>
-          <h2 id="sobre-title" class="section-title">Tecnologia e criatividade na edição</h2>
+          <h2 id="sobre-title" class="section-title">Criatividade com processo de desenvolvedor</h2>
           <p>
-            Sou desenvolvedor Full Stack e editor de vídeos em desenvolvimento profissional,
-            combinando conhecimento tecnológico, criatividade e atenção aos detalhes para
-            produzir conteúdos audiovisuais.
+            Sou o Gabriel, editor de vídeo e desenvolvedor Full Stack. Trago da programação
+            a organização, o cuidado com detalhes e o compromisso com prazos — e uso isso
+            para entregar vídeos que comunicam com clareza e prendem a atenção. Trabalho
+            com ferramentas de edição e de IA para acelerar o processo sem perder qualidade.
           </p>
-          <p>
-            Trabalho com CapCut e ferramentas de inteligência artificial, explorando
-            diferentes técnicas de edição para criar vídeos dinâmicos, organizados e
-            visualmente atrativos.
-          </p>
-          <p>
-            Meu objetivo é transformar materiais e ideias em conteúdos que comuniquem
-            com clareza e despertem o interesse do público.
-          </p>
-          <ul class="about-tags" aria-label="Ferramentas e focos">
-            <li>CapCut</li>
-            <li>IA na edição</li>
+
+          <ul class="about-stats" aria-label="Números em destaque">
+            <li>
+              <strong><span data-about-projects>10</span></strong>
+              <span>projetos entregues</span>
+            </li>
+            <li>
+              <strong><span data-about-rating>5.0</span></strong>
+              <span>de avaliação</span>
+            </li>
+            <li class="about-stats-deadline">
+              <strong>Entrega em até <span data-about-prazo>48h</span></strong>
+            </li>
+          </ul>
+
+          <ul class="about-tags" aria-label="Habilidades">
+            <li>Edição para YouTube</li>
             <li>Reels &amp; Shorts</li>
-            <li>Legendas</li>
+            <li>Legendas animadas</li>
+            <li>IA na edição</li>
             <li>Ritmo visual</li>
           </ul>
         </div>
@@ -374,17 +414,35 @@
     <section class="section contact-section" id="contato" aria-labelledby="contato-title">
       <div class="container contact-inner reveal">
         <p class="section-eyebrow">Contato</p>
-        <h2 id="contato-title" class="section-title">Vamos transformar sua ideia em um vídeo?</h2>
+        <h2 id="contato-title" class="section-title">Vamos tirar seu vídeo do papel?</h2>
         <p class="section-desc">
-          Me chame pelo canal que preferir — WhatsApp, e-mail ou pelo meu perfil no 99Freelas.
+          Me manda uma mensagem contando o que você precisa — respondo rápido e te passo um orçamento sem compromisso.
         </p>
 
-        <div class="contact-links" id="contact-links">
-          <!-- Preenchido via JS a partir das configs em projects.js / siteConfig -->
+        <div class="contact-cta" id="contact-cta">
+          <a class="btn btn-primary contact-whatsapp-btn" id="contact-whatsapp-cta" href="#">
+            Chamar no WhatsApp
+          </a>
+
+          <div class="contact-secondary" id="contact-links">
+            <!-- E-mail e 99Freelas preenchidos via JS -->
+          </div>
         </div>
       </div>
     </section>
   </main>
+
+  <a
+    class="whatsapp-fab"
+    id="whatsapp-fab"
+    href="#"
+    aria-label="Chamar no WhatsApp"
+    hidden
+  >
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" width="28" height="28">
+      <path d="M12.04 2C6.58 2 2.15 6.4 2.15 11.84c0 1.96.55 3.8 1.5 5.38L2 22l4.95-1.6a9.86 9.86 0 0 0 5.09 1.4h.01c5.46 0 9.89-4.4 9.89-9.84C21.94 6.4 17.5 2 12.04 2zm5.75 14.07c-.24.67-1.4 1.23-1.93 1.31-.5.07-1.13.1-1.82-.11-.42-.13-.96-.31-1.65-.6-2.9-1.26-4.79-4.2-4.93-4.4-.14-.19-1.17-1.56-1.17-2.98 0-1.42.74-2.12 1-2.41.26-.29.57-.36.76-.36h.55c.17 0 .4-.07.63.48.24.56.82 2 .89 2.14.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.37-.43.5-.14.14-.29.29-.12.56.17.28.74 1.22 1.59 1.97 1.1.97 2.02 1.27 2.3 1.41.29.14.45.12.62-.07.17-.19.71-.83.9-1.11.19-.28.38-.24.64-.14.26.1 1.65.78 1.93.92.28.14.47.21.54.33.07.12.07.69-.17 1.36z"/>
+    </svg>
+  </a>
 
   <footer class="site-footer">
     <div class="container footer-inner">
@@ -398,6 +456,7 @@
         <a href="#projetos">Projetos</a>
         <a href="#avaliacoes">Avaliações</a>
         <a href="#servicos">Serviços</a>
+        <a href="#como-funciona">Como funciona</a>
         <a href="#sobre">Sobre</a>
         <a href="#contato">Contato</a>
       </nav>
@@ -412,8 +471,8 @@
     </div>
   </footer>
 
-  <!-- Modal de vídeo -->
-  <div class="video-modal" id="video-modal" hidden>
+  <!-- Modal de vídeo: permanece oculto até o usuário abrir um projeto -->
+  <div class="video-modal" id="video-modal" hidden aria-hidden="true" inert>
     <div class="video-modal-backdrop" data-close-modal></div>
     <div
       class="video-modal-dialog"
@@ -445,8 +504,9 @@
     </div>
   </div>
 
-  <script src="./js/projects.js?v=5" defer></script>
-  <script src="./js/video-player.js?v=5" defer></script>
-  <script src="./js/main.js?v=5" defer></script>
+  <script src="./js/projects.js?v=28" defer></script>
+  <script src="./js/reviews.js?v=24" defer></script>
+  <script src="./js/video-player.js?v=24" defer></script>
+  <script src="./js/main.js?v=24" defer></script>
 </body>
 </html>

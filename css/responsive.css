@@ -30,16 +30,34 @@
 }
 
 @media (min-width: 640px) {
-  .projects-grid {
+  .services-grid,
+  .process-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .services-grid {
+  .testimonials-track {
+    display: grid;
     grid-template-columns: repeat(2, 1fr);
+    gap: 1.1rem;
+    overflow: visible;
+    scroll-snap-type: none;
+    margin-inline: 0;
+    padding-inline: 0;
+    padding-bottom: 0;
   }
 
-  .testimonials-grid {
-    grid-template-columns: repeat(2, 1fr);
+  .testimonial-card {
+    flex: none;
+    width: auto;
+    min-width: 0;
+  }
+
+  .reviews-summary {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 1.75rem 1.75rem;
   }
 }
 
@@ -62,6 +80,10 @@
     grid-column: span 1;
   }
 
+  .process-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
   .footer-inner {
     grid-template-columns: 1.2fr 1fr;
     align-items: start;
@@ -73,11 +95,6 @@
 }
 
 @media (min-width: 1024px) {
-  .projects-grid,
-  .testimonials-grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-
   .hero {
     padding-top: 5rem;
   }
@@ -94,6 +111,25 @@
 
   .hero-actions .btn {
     width: 100%;
+  }
+
+  .hero-proof {
+    width: 100%;
+    border-radius: var(--radius-md);
+    justify-content: flex-start;
+  }
+
+  .hero-proof-text {
+    width: 100%;
+  }
+
+  .hero-quote {
+    font-size: 0.95rem;
+  }
+
+  .hero-quote-source {
+    display: block;
+    margin: 0.35rem 0 0;
   }
 
   .contact-links {

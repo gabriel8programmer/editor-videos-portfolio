@@ -17,6 +17,18 @@
   let lastFocused = null;
   let iframeLoadTimer = null;
 
+  function setClosedState(closed) {
+    modal.hidden = closed;
+    modal.setAttribute("aria-hidden", closed ? "true" : "false");
+    if (closed) {
+      modal.setAttribute("inert", "");
+    } else {
+      modal.removeAttribute("inert");
+    }
+  }
+
+  setClosedState(true);
+
   function getFocusable() {
     return [...dialog.querySelectorAll(
       'button, [href], iframe, [tabindex]:not([tabindex="-1"])'
@@ -43,8 +55,12 @@
 
   function openModal(project) {
     lastFocused = document.activeElement;
-    titleEl.textContent = project.title;
-    frameEl.dataset.orientation = project.orientation || "horizontal";
+    const title = project.titulo || project.title || "";
+    const orientation = project.formato
+      ? String(project.formato).toLowerCase()
+      : project.orientation || "horizontal";
+    titleEl.textContent = title;
+    frameEl.dataset.orientation = orientation;
     embedEl.innerHTML = "";
 
     const isPlaceholder = project.placeholder || !project.videoId;
@@ -60,7 +76,7 @@
       const url = buildEmbedUrl(project);
       const iframe = document.createElement("iframe");
       iframe.src = url;
-      iframe.title = `Reprodução: ${project.title}`;
+      iframe.title = `Reprodução: ${title}`;
       iframe.allow =
         "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
       iframe.allowFullscreen = true;
@@ -74,7 +90,7 @@
       embedEl.appendChild(iframe);
     }
 
-    modal.hidden = false;
+    setClosedState(false);
     document.body.classList.add("modal-open");
     dialog.focus();
   }
@@ -85,7 +101,7 @@
     showLoader(true);
     frameEl.hidden = false;
     placeholderEl.hidden = true;
-    modal.hidden = true;
+    setClosedState(true);
     document.body.classList.remove("modal-open");
     if (lastFocused && typeof lastFocused.focus === "function") {
       lastFocused.focus();

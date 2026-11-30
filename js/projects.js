@@ -3,10 +3,13 @@
  *
  * Para adicionar um novo vídeo:
  * 1. Salve a thumbnail em assets/images/ (preferencialmente .webp)
- * 2. Copie o objeto abaixo e preencha os campos
+ * 2. Copie um objeto do array `projects` e preencha os campos
  * 3. Use o ID do YouTube (a parte depois de v= ou youtu.be/)
- * 4. Defina orientation: "vertical" | "horizontal"
- * 5. Se o vídeo ainda não existir, use placeholder: true e videoId: null
+ * 4. Defina formato: "Vertical" | "Horizontal"
+ * 5. Defina `ordem` (menor = aparece primeiro na home / listagens)
+ * 6. Defina `destaque: true` para aparecer na home (máx. 4)
+ * 7. Se o vídeo ainda não existir, use placeholder: true e videoId: null
+ * 8. Preencha descricao/prazo e, se houver, reviewId (js/reviews.js)
  */
 
 const siteConfig = {
@@ -14,42 +17,60 @@ const siteConfig = {
   brand: "Gabriel.Edit",
   /** Substitua pelo domínio real após publicar (também em index.html, robots.txt e sitemap.xml) */
   canonicalUrl: "https://gabrieleditorvideo.vercel.app/",
+  /** Atualize quando chegar uma nova avaliação publicada no site */
+  reviewedProjectsCount: 4,
+  /**
+   * Contato — edite só estes valores (número, e-mail e URL).
+   * O restante do site monta os links a partir daqui.
+   */
   contact: {
-    whatsapp: "https://wa.me/5561995815904",
-    email: "mailto:gabriel8webprogrammer@gmail.com",
-    freelas99: "https://www.99freelas.com.br/user/Gabriel-programmer",
+    /** Só dígitos, com DDI (ex.: 5561999999999) */
+    whatsappNumber: "5561995815904",
+    email: "gabriel8webprogrammer@gmail.com",
+    freelas99Url: "https://www.99freelas.com.br/user/Gabriel-programmer",
+    whatsappQuoteMessage:
+      "Olá Gabriel, vi seu portfólio e quero orçar uma edição de vídeo",
     /** Preencha quando tiver o perfil */
-    workana: "",
+    workanaUrl: "",
+  },
+  /**
+   * Constantes da seção "Como funciona" — edite aqui.
+   * firstVersionDeadline → [PRAZO]
+   * includedRevisions → [N]
+   */
+  process: {
+    firstVersionDeadline: "48h",
+    includedRevisions: 2,
+  },
+  /**
+   * Constantes da seção Sobre — edite aqui.
+   * projectsDelivered → [N] projetos entregues
+   * rating → nota exibida
+   * deliveryDeadline → Entrega em até [PRAZO]
+   */
+  about: {
+    projectsDelivered: 7,
+    rating: "5.0",
+    deliveryDeadline: "48h",
   },
 };
 
 /**
- * Categorias disponíveis para filtros.
- * Use exatamente os mesmos nomes no campo `category` dos projetos.
- */
-const categories = [
-  "Todos",
-  "Reels e Shorts",
-  "Vídeos Motivacionais",
-  "Publicidade e Produtos",
-  "Cortes de Podcasts",
-  "Conteúdo para YouTube",
-  "Outros Projetos",
-];
-
-/**
  * @typedef {Object} Project
  * @property {number|string} id
- * @property {string} title
- * @property {string} category
- * @property {string} description
+ * @property {string} titulo
+ * @property {"Anúncio"|"Reels"|"YouTube"|"Podcast"|string} categoria
+ * @property {"Vertical"|"Horizontal"} formato
+ * @property {number} ordem - menor número aparece primeiro
+ * @property {boolean} destaque - aparece na home (máx. 4)
+ * @property {string} descricao  - objetivo do vídeo (quebra de linha natural no card)
+ * @property {string|null} [prazo] - ex. "Entregue em 24h"
+ * @property {number|string|null} [reviewId] - id em js/reviews.js
  * @property {string} thumbnail
  * @property {"youtube"|"vimeo"|"file"} videoType
  * @property {string|null} videoId
- * @property {"vertical"|"horizontal"} orientation
- * @property {string[]} tools
+ * @property {string[]} [tools]
  * @property {string} [client]
- * @property {boolean} [featured]
  * @property {boolean} [placeholder]
  */
 
@@ -57,165 +78,214 @@ const categories = [
 const projects = [
   {
     id: 1,
-    title: "Apenas Comece",
-    category: "Vídeos Motivacionais",
-    description: "Reels motivacional com ritmo dinâmico, legendas e trilha.",
-    thumbnail: "assets/images/apenas-comece.webp",
+    titulo: "Apenas Comece",
+    categoria: "Reels",
+    formato: "Vertical",
+    ordem: 5,
+    destaque: false,
+    descricao: "Reel motivacional com B-rolls e trilha cativante.",
+    prazo: null, // TODO: ex. "Entregue em 24h"
+    reviewId: null,
+    thumbnail: "/assets/images/apenas-comece.webp",
     videoType: "youtube",
     videoId: "IJM13g-7gwo",
-    orientation: "vertical",
     tools: ["CapCut", "Legendas"],
-    featured: true,
   },
   {
     id: 2,
-    title: "Como Vender um Infoproduto",
-    category: "Reels e Shorts",
-    description: "Reels sobre venda de infoproduto, com legendas animadas e cortes precisos.",
-    thumbnail: "assets/images/motivacional-corte.webp",
+    titulo: "Como Vender um Infoproduto",
+    categoria: "Reels",
+    formato: "Vertical",
+    ordem: 6,
+    destaque: false,
+    descricao: "Corte dinâmico de podcast sobre vendas de infoproduto.",
+    prazo: null, // TODO: ex. "Entregue em 24h"
+    reviewId: null,
+    thumbnail: "/assets/images/motivacional-corte.webp",
     videoType: "youtube",
     videoId: "y9C8157rPwA",
-    orientation: "vertical",
     tools: ["CapCut", "Legendas animadas"],
-    featured: true,
   },
   {
     id: 3,
-    title: "Comercial Zynov Lab",
-    category: "Publicidade e Produtos",
-    description: "Publicidade de produto com recursos de IA.",
-    thumbnail: "assets/images/comercial-zynov-lab.webp",
+    titulo: "Comercial Zynov Lab",
+    categoria: "Anúncio",
+    formato: "Horizontal",
+    ordem: 1,
+    destaque: false,
+    descricao: "Anúncio para a conta TikTok @zynovlab.",
+    prazo: null, // TODO: ex. "Entregue em 24h"
+    reviewId: null,
+    thumbnail: "/assets/images/comercial-zynov-lab.webp",
     videoType: "youtube",
     videoId: "IoAEBwfWg74",
-    orientation: "horizontal",
     tools: ["CapCut", "Inteligência Artificial"],
-    featured: true,
   },
   {
     id: 5,
-    title: "Continue",
-    category: "Vídeos Motivacionais",
-    description: "Short motivacional com legendas em destaque e cortes dinâmicos.",
-    thumbnail: "assets/images/continue.webp",
+    titulo: "Continue",
+    categoria: "Reels",
+    formato: "Vertical",
+    ordem: 7,
+    destaque: false,
+    descricao: "Reel motivacional com B-rolls e trilha cativante.",
+    prazo: null, // TODO: ex. "Entregue em 24h"
+    reviewId: null,
+    thumbnail: "/assets/images/continue.webp",
     videoType: "youtube",
     videoId: "HJWMi4XrWH8",
-    orientation: "vertical",
     tools: ["CapCut", "Legendas"],
-    featured: true,
   },
   {
     id: 6,
-    title: "3 dicas para freelancers",
-    category: "Reels e Shorts",
-    description: "Short com dicas práticas para quem trabalha como freelancer.",
-    thumbnail: "assets/images/3-dicas-para-freelancers.webp",
+    titulo: "3 dicas para freelancers",
+    categoria: "Reels",
+    formato: "Vertical",
+    ordem: 8,
+    destaque: false,
+    descricao: "Reel educativo com dicas dinâmicas para freelancers.",
+    prazo: null, // TODO: ex. "Entregue em 24h"
+    reviewId: null,
+    thumbnail: "/assets/images/3-dicas-para-freelancers.webp",
     videoType: "youtube",
     videoId: "tsDVTz60cQU",
-    orientation: "vertical",
     tools: ["CapCut"],
-    featured: true,
   },
   {
     id: 7,
-    title: "Auro RP",
+    titulo: "Auro RP",
     client: "Auro RP",
-    category: "Reels e Shorts",
-    description: "Divulgação do servidor de roleplay, com destaque de item e chamada para compra.",
-    thumbnail: "assets/images/auro-rp.webp",
+    categoria: "Reels",
+    formato: "Vertical",
+    ordem: 4,
+    destaque: true,
+    descricao: "Divulgação de servidor roleplay de Hogwarts Legacy.",
+    prazo: "Entregue em 3h",
+    reviewId: null,
+    thumbnail: "/assets/images/auro-rp.webp",
     videoType: "youtube",
     videoId: "PxbMJmC1YgM",
-    orientation: "vertical",
     tools: ["CapCut", "Legendas"],
-    featured: true,
   },
   {
     id: 8,
-    title: "Banda Racional",
+    titulo: "Banda Racional",
     client: "Banda Racional",
-    category: "Publicidade e Produtos",
-    description: "Trailer cinematográfico da banda, com tomada aérea e legendas.",
-    thumbnail: "assets/images/banda-racional.webp",
+    categoria: "Anúncio",
+    formato: "Vertical",
+    ordem: 1,
+    destaque: true,
+    descricao: "Trailer cinematográfico da banda marcial Racional.",
+    prazo: "Menos de 24h",
+    reviewId: 4,
+    thumbnail: "/assets/images/banda-racional.webp",
     videoType: "youtube",
     videoId: "IU0A0rzc7Qw",
-    orientation: "vertical",
     tools: ["CapCut", "Legendas"],
-    featured: true,
   },
   {
     id: 9,
-    title: "Cabedal corrente strass",
+    titulo: "Cabedal corrente strass",
     client: "Analu",
-    category: "Publicidade e Produtos",
-    description: "Vídeo de produto com close da peça, corrente e strass.",
-    thumbnail: "assets/images/analu-cabedal.webp",
+    categoria: "Anúncio",
+    formato: "Vertical",
+    ordem: 9,
+    destaque: false,
+    descricao: "Anúncio de produto para o Mercado Livre.",
+    prazo: "Entregue em menos de 24h",
+    reviewId: null,
+    thumbnail: "/assets/images/analu-cabedal.webp",
     videoType: "youtube",
     videoId: "1QCLCcIjm1c",
-    orientation: "vertical",
     tools: ["CapCut"],
-    featured: true,
   },
   {
     id: 10,
-    title: "Fio de malha",
+    titulo: "Fio de malha",
     client: "Analu",
-    category: "Publicidade e Produtos",
-    description: "Vídeo de produto do fio de malha, com as cores em legenda.",
-    thumbnail: "assets/images/analu-fio-de-malha.webp",
+    categoria: "Anúncio",
+    formato: "Vertical",
+    ordem: 10,
+    destaque: false,
+    descricao: "Anúncio de produto para o Mercado Livre.",
+    prazo: "Entregue em menos de 24h",
+    reviewId: null,
+    thumbnail: "/assets/images/analu-fio-de-malha.webp",
     videoType: "youtube",
     videoId: "kdljoERSFlM",
-    orientation: "vertical",
     tools: ["CapCut", "Legendas"],
-    featured: true,
   },
   {
     id: 11,
-    title: "Encontrar as respostas",
+    titulo: "Encontrar as respostas",
     client: "Mães pelo Reino",
-    category: "Vídeos Motivacionais",
-    description: "Mensagem sobre não precisar encontrar todas as respostas.",
-    thumbnail: "assets/images/maes-respostas.webp",
+    categoria: "Reels",
+    formato: "Vertical",
+    ordem: 11,
+    destaque: false,
+    descricao: "Reel com cards de apoio para mães.",
+    prazo: "Entregue em menos de 24h",
+    reviewId: 3,
+    thumbnail: "/assets/images/maes-respostas.webp",
     videoType: "youtube",
     videoId: "o4uGyQuMuNI",
-    orientation: "vertical",
     tools: ["CapCut", "Legendas"],
-    featured: true,
   },
   {
     id: 12,
-    title: "Um apoio para transformar",
+    titulo: "Um apoio para transformar",
     client: "Mães pelo Reino",
-    category: "Vídeos Motivacionais",
-    description: "Mensagem sobre apoio e transformação.",
-    thumbnail: "assets/images/maes-apoio.webp",
+    categoria: "Reels",
+    formato: "Vertical",
+    ordem: 12,
+    destaque: false,
+    descricao: "Reel com cards de apoio para mães.",
+    prazo: "Entregue em menos de 24h",
+    reviewId: 3,
+    thumbnail: "/assets/images/maes-apoio.webp",
     videoType: "youtube",
     videoId: "QI6_1NuF7To",
-    orientation: "vertical",
     tools: ["CapCut", "Legendas"],
-    featured: true,
   },
   {
     id: 13,
-    title: "Séreum Azul",
+    titulo: "Séreum Azul",
     client: "Séreum Azul",
-    category: "Publicidade e Produtos",
-    description: "Peça de produto com a aplicação do sérum em close.",
-    thumbnail: "assets/images/sereum-azul.webp",
+    categoria: "Anúncio",
+    formato: "Vertical",
+    ordem: 2,
+    destaque: true,
+    descricao: "Anúncio com IA do Séreum Azul para rugas e acne.",
+    prazo: "Entregue entre 3 e 4h",
+    reviewId: 2,
+    thumbnail: "/assets/images/sereum-azul.webp",
     videoType: "youtube",
     videoId: "jkdKOfrKsOY",
-    orientation: "vertical",
     tools: ["CapCut"],
-    featured: true,
   },
   {
     id: 14,
-    title: "Vídeo IA para Instagram",
-    category: "Publicidade e Produtos",
-    description: "Vídeo feito com IA para Instagram, com marcação de 20.500 seguidores.",
-    thumbnail: "assets/images/video-ia-instagram.webp",
+    titulo: "Vídeo IA para Instagram",
+    categoria: "Reels",
+    formato: "Vertical",
+    ordem: 3,
+    destaque: true,
+    descricao: "Reel com IA celebrando 50 mil seguidores no Instagram.",
+    prazo: "Entregue entre 3 e 4h",
+    reviewId: 1,
+    thumbnail: "/assets/images/video-ia-instagram.webp",
     videoType: "youtube",
     videoId: "b9dGmY3VbkI",
-    orientation: "vertical",
     tools: ["CapCut", "Inteligência Artificial"],
-    featured: true,
   },
 ];
+
+/** Compat: orientation lowercase derivado do formato */
+projects.forEach((project) => {
+  project.orientation = String(project.formato || "Horizontal").toLowerCase();
+  project.title = project.titulo;
+  project.category = project.categoria;
+  project.description = project.descricao;
+  project.featured = Boolean(project.destaque);
+  if (project.ordem == null) project.ordem = Number(project.id) || 0;
+});
