@@ -68,4 +68,14 @@ const reviews = [
     plataforma: "99Freelas",
     projetoId: 8,
   },
+  {
+    id: 5,
+    titulo: "Edição de 2 reels (1,5 a 3 min cada)",
+    destaque: "Trabalho excelente!",
+    texto: "Trabalho excelente!",
+    nota: 5,
+    data: "Dez/2026",
+    plataforma: "99Freelas",
+    projetoId: null,
+  },
 ];

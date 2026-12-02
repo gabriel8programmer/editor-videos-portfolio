@@ -333,7 +333,7 @@
     const width = orientation === "vertical" ? 540 : 960;
     const height = orientation === "vertical" ? 960 : 540;
 
-    article.className = `project-card project-card--${orientation} reveal`;
+    article.className = `project-card project-card--${orientation}`;
     article.dataset.id = String(project.id);
     article.dataset.orientation = orientation;
     article.setAttribute("role", "group");
@@ -397,7 +397,7 @@
     const appendBlock = (key, title, items) => {
       if (!items.length) return;
       const block = document.createElement("div");
-      block.className = `projects-block projects-block--${key} reveal`;
+      block.className = `projects-block projects-block--${key}`;
       if (showTitles) {
         const heading = document.createElement("h3");
         heading.className = "projects-block-title";
@@ -690,6 +690,12 @@
   /* ---------- IntersectionObserver reveals ---------- */
   let observer;
 
+  function isInViewport(el) {
+    const rect = el.getBoundingClientRect();
+    const vh = window.innerHeight || document.documentElement.clientHeight;
+    return rect.top < vh && rect.bottom > 0;
+  }
+
   function observeReveals() {
     const nodes = document.querySelectorAll(".reveal:not(.is-visible)");
     if (reducedMotion) {
@@ -706,10 +712,16 @@
             }
           });
         },
-        { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+        { threshold: 0.01, rootMargin: "0px 0px -5% 0px" }
       );
     }
-    nodes.forEach((el) => observer.observe(el));
+    nodes.forEach((el) => {
+      if (isInViewport(el)) {
+        el.classList.add("is-visible");
+        return;
+      }
+      observer.observe(el);
+    });
   }
 
   function highlightReviewFromHash() {

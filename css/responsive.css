@@ -87,6 +87,13 @@
   .footer-inner {
     grid-template-columns: 1.2fr 1fr;
     align-items: start;
+    justify-items: start;
+    text-align: left;
+  }
+
+  .footer-nav,
+  .footer-social {
+    justify-content: flex-start;
   }
 
   .footer-copy {

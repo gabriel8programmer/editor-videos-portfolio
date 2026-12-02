@@ -18,7 +18,7 @@ const siteConfig = {
   /** Substitua pelo domínio real após publicar (também em index.html, robots.txt e sitemap.xml) */
   canonicalUrl: "https://gabrieleditorvideo.vercel.app/",
   /** Atualize quando chegar uma nova avaliação publicada no site */
-  reviewedProjectsCount: 4,
+  reviewedProjectsCount: 5,
   /**
    * Contato — edite só estes valores (número, e-mail e URL).
    * O restante do site monta os links a partir daqui.
@@ -49,7 +49,7 @@ const siteConfig = {
    * deliveryDeadline → Entrega em até [PRAZO]
    */
   about: {
-    projectsDelivered: 7,
+    projectsDelivered: 8,
     rating: "5.0",
     deliveryDeadline: "48h",
   },
