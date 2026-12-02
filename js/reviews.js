@@ -76,6 +76,6 @@ const reviews = [
     nota: 5,
     data: "Dez/2026",
     plataforma: "99Freelas",
-    projetoId: null,
+    projetoIds: [15, 16], // Taxa do Google + Bloqueio WhatsApp
   },
 ];
