@@ -49,7 +49,7 @@ const siteConfig = {
    * deliveryDeadline → Entrega em até [PRAZO]
    */
   about: {
-    projectsDelivered: 8,
+    projectsDelivered: 10,
     rating: "5.0",
     deliveryDeadline: "48h",
   },
@@ -70,9 +70,26 @@ const siteConfig = {
  * @property {"youtube"|"vimeo"|"file"} videoType
  * @property {string|null} videoId
  * @property {string[]} [tools]
- * @property {string} [client]
+ * @property {string} [client] - nome do cliente; se bater com `clientShowcases`, o vídeo sai do catálogo geral e entra na seção dele
+ * @property {number} [clientOrder] - posição dentro da seção do cliente (menor primeiro). Sem este campo, o vídeo novo vai para o final
  * @property {boolean} [placeholder]
  */
+
+/**
+ * Seções de cliente na página /projetos.
+ * Para incluir um vídeo novo, use o mesmo `client` no projeto.
+ * Use `clientOrder` se quiser encaixar no meio da grade; sem isso, ele entra no final.
+ */
+const clientShowcases = [
+  {
+    id: "ocagima",
+    client: "Ocagima",
+    eyebrow: "Cliente que voltou",
+    titulo: "Ocagima",
+    descricao:
+      "Uma sequência de reels para o mesmo cliente. A parceria continuou depois da primeira entrega.",
+  },
+];
 
 /** @type {Project[]} */
 const projects = [
@@ -269,7 +286,7 @@ const projects = [
     categoria: "Reels",
     formato: "Vertical",
     ordem: 5,
-    destaque: true,
+    destaque: false,
     descricao: "Reel com IA celebrando 50 mil seguidores no Instagram.",
     prazo: "Entregue entre 3 e 4h",
     reviewId: 1,
@@ -281,6 +298,8 @@ const projects = [
   {
     id: 15,
     titulo: "Taxa do Google",
+    client: "Ocagima",
+    clientOrder: 1,
     categoria: "Reels",
     formato: "Vertical",
     ordem: 1,
@@ -297,6 +316,8 @@ const projects = [
   {
     id: 16,
     titulo: "Bloqueio de número WhatsApp",
+    client: "Ocagima",
+    clientOrder: 2,
     categoria: "Reels",
     formato: "Vertical",
     ordem: 2,
@@ -309,6 +330,89 @@ const projects = [
     videoType: "youtube",
     videoId: "2Fc7f2bFwlU",
     tools: ["CapCut", "Legendas"],
+  },
+  {
+    id: 17,
+    titulo: "Ativos",
+    client: "Ocagima",
+    clientOrder: 3,
+    categoria: "Reels",
+    formato: "Vertical",
+    ordem: 16,
+    destaque: false,
+    descricao: "Vídeo institucional e educativo sobre ativos e contas do google e meta.",
+    prazo: "Menos de 24h",
+    reviewId: null,
+    thumbnail: "/assets/images/ativos.webp",
+    videoType: "youtube",
+    videoId: "grH8tLbl11U",
+    tools: ["CapCut", "Legendas"],
+  },
+  {
+    id: 18,
+    titulo: "Agentes",
+    client: "Ocagima",
+    clientOrder: 6,
+    categoria: "Reels",
+    formato: "Vertical",
+    ordem: 17,
+    destaque: false,
+    descricao: "Vídeo institucional e educativo sobre agentes e automações.", // preencher
+    prazo: "Menos de 24h",
+    reviewId: null,
+    thumbnail: "/assets/images/agentes.webp",
+    videoType: "youtube",
+    videoId: "IT3FBEMzo4w",
+    tools: ["CapCut", "Legendas"],
+  },
+  {
+    id: 19,
+    titulo: "Emails",
+    client: "Ocagima",
+    clientOrder: 4,
+    categoria: "Reels",
+    formato: "Vertical",
+    ordem: 18,
+    destaque: false,
+    descricao: "Vídeo institucional e educativo sobre emails e bloqueios.", // preencher
+    prazo: "Menos de 24h",
+    reviewId: null,
+    thumbnail: "/assets/images/emails.webp",
+    videoType: "youtube",
+    videoId: "wzsC1r7zyoM",
+    tools: ["CapCut", "Legendas"],
+  },
+  {
+    id: 20,
+    titulo: "Tags",
+    client: "Ocagima",
+    clientOrder: 5,
+    categoria: "Reels",
+    formato: "Vertical",
+    ordem: 19,
+    destaque: false,
+    descricao: "Vídeo institucional e educativo sobre tags e regras.", // preencher
+    prazo: "Menos de 24h",
+    reviewId: null,
+    thumbnail: "/assets/images/tags.webp",
+    videoType: "youtube",
+    videoId: "N2nRvjPwzeg",
+    tools: ["CapCut", "Legendas"],
+  },
+  {
+    id: 21,
+    titulo: "Vídeo low poly",
+    categoria: "Reels",
+    formato: "Vertical",
+    ordem: 5,
+    destaque: true,
+    descricao: "Vídeo institucional e educativo sobre low poly e animações.", // preencher
+    prazo: "Menos de 24h",
+    reviewId: null,
+    thumbnail: "/assets/images/video-low-poly.webp",
+    videoType: "youtube",
+    videoId: "khEDPNQnMJ0",
+    tools: ["Blender"],
   },
 ];
 

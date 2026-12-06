@@ -353,6 +353,9 @@
           <li>${escapeHtml(formato)}</li>
         </ul>`
       : `<p class="project-category">${escapeHtml(categoria)}</p>`;
+    const descHtml = String(descricao).trim()
+      ? `<p class="project-desc">${escapeHtml(descricao)}</p>`
+      : "";
 
     article.innerHTML = `
       <div class="project-media">
@@ -377,7 +380,7 @@
       <div class="project-body">
         <h3 class="project-title">${escapeHtml(title)}</h3>
         ${tagsHtml}
-        <p class="project-desc">${escapeHtml(descricao)}</p>
+        ${descHtml}
         ${prazoHtml}
         ${reviewHtml}
       </div>
@@ -449,6 +452,73 @@
     renderProjectsCatalog();
   }
 
+  function showcaseClientNames() {
+    if (typeof clientShowcases === "undefined" || !Array.isArray(clientShowcases)) {
+      return new Set();
+    }
+    return new Set(clientShowcases.map((item) => item.client).filter(Boolean));
+  }
+
+  function isShowcaseProject(project) {
+    return Boolean(project.client) && showcaseClientNames().has(project.client);
+  }
+
+  function projectsForShowcase(showcase) {
+    return projects
+      .filter((project) => project.client === showcase.client)
+      .sort((a, b) => {
+        const orderA = Number.isFinite(Number(a.clientOrder)) ? Number(a.clientOrder) : Number.MAX_SAFE_INTEGER;
+        const orderB = Number.isFinite(Number(b.clientOrder)) ? Number(b.clientOrder) : Number.MAX_SAFE_INTEGER;
+        if (orderA !== orderB) return orderA - orderB;
+        const ordemA = Number(a.ordem ?? a.id);
+        const ordemB = Number(b.ordem ?? b.id);
+        if (ordemA !== ordemB) return ordemA - ordemB;
+        return Number(a.id) - Number(b.id);
+      });
+  }
+
+  function renderClientShowcases() {
+    const root = document.getElementById("client-showcases");
+    if (!root || typeof clientShowcases === "undefined" || typeof projects === "undefined") return;
+    root.innerHTML = "";
+
+    clientShowcases.forEach((showcase) => {
+      const list = projectsForShowcase(showcase);
+      if (!list.length) return;
+
+      const section = document.createElement("section");
+      section.className = "client-showcase";
+      section.setAttribute("aria-labelledby", `client-showcase-${showcase.id}`);
+
+      const countLabel = list.length === 1 ? "1 vídeo" : `${list.length} vídeos`;
+      const header = document.createElement("header");
+      header.className = "client-showcase-header";
+      header.innerHTML = `
+        <p class="section-eyebrow">${escapeHtml(showcase.eyebrow || "Cliente")}</p>
+        <div class="client-showcase-heading">
+          <h2 id="client-showcase-${escapeHtml(showcase.id)}" class="client-showcase-title">${escapeHtml(showcase.titulo || showcase.client)}</h2>
+          <p class="client-showcase-count">${escapeHtml(countLabel)}</p>
+        </div>
+        ${
+          showcase.descricao
+            ? `<p class="section-desc">${escapeHtml(showcase.descricao)}</p>`
+            : ""
+        }
+      `;
+
+      const grid = document.createElement("div");
+      grid.className = "client-showcase-grid";
+      list.forEach((project) => {
+        projectById.set(String(project.id), project);
+        grid.appendChild(createProjectCard(project, { detailed: true }));
+      });
+
+      section.appendChild(header);
+      section.appendChild(grid);
+      root.appendChild(section);
+    });
+  }
+
   function renderProjectsCatalog() {
     if (!catalogRoot || typeof projects === "undefined") return;
     catalogRoot.innerHTML = "";
@@ -462,9 +532,10 @@
       btn.setAttribute("aria-selected", String(active));
     });
 
-    let list = sortByOrdem(projects);
+    const catalogProjects = projects.filter((project) => !isShowcaseProject(project));
+    let list = sortByOrdem(catalogProjects);
     if (filter === "vertical" || filter === "horizontal") {
-      list = projectsByFormat(filter, projects);
+      list = projectsByFormat(filter, catalogProjects);
       const grid = document.createElement("div");
       grid.className = `projects-grid projects-grid--${filter}`;
       list.forEach((project) => grid.appendChild(createProjectCard(project, { detailed: true })));
@@ -535,6 +606,7 @@
 
   function renderProjects() {
     if (isProjectsPage) {
+      renderClientShowcases();
       setupProjectsFilters();
       return;
     }

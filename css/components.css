@@ -158,13 +158,14 @@
 }
 
 .project-card--vertical .project-media {
-  /* Crop mais baixo que 9:16 pra vários cards caberem acima da dobra */
-  aspect-ratio: 3 / 4;
-  max-height: 280px;
+  /* 9:16 mostra a capa vertical inteira, sem o corte 3:4. */
+  aspect-ratio: 9 / 16;
+  max-height: none;
 }
 
 .project-card--horizontal .project-media {
   aspect-ratio: 16 / 9;
+  max-height: none;
 }
 
 .project-play {
@@ -185,11 +186,6 @@
   object-fit: cover;
   object-position: center;
   display: block;
-  transition: transform 0.5s var(--ease);
-}
-
-.project-card:hover .project-poster {
-  transform: scale(1.04);
 }
 
 .project-thumb-overlay {
@@ -361,6 +357,74 @@
   margin-bottom: 1.5rem;
 }
 
+.client-showcases:not(:empty) {
+  margin-bottom: 2.75rem;
+}
+
+.client-showcase {
+  padding: 1.5rem 1.15rem 1.25rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(245, 158, 11, 0.28);
+  background:
+    radial-gradient(ellipse at top left, rgba(245, 158, 11, 0.14), transparent 52%),
+    var(--bg-elevated);
+}
+
+.client-showcase-header {
+  max-width: 40rem;
+  margin-bottom: 1.35rem;
+}
+
+.client-showcase-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.7rem 0.85rem;
+  margin-bottom: 0.65rem;
+}
+
+.client-showcase-title {
+  font-size: clamp(1.45rem, 2.4vw, 1.9rem);
+}
+
+.client-showcase-count {
+  margin: 0;
+  padding: 0.28rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  background: var(--accent-soft);
+  color: #fde68a;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.client-showcase .section-desc {
+  margin: 0;
+}
+
+.client-showcase-grid {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: 1fr;
+  min-width: 0;
+}
+
+@media (min-width: 640px) {
+  .client-showcase {
+    padding: 1.75rem 1.5rem 1.5rem;
+  }
+
+  .client-showcase-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 900px) {
+  .client-showcase-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
 .projects-cta-section {
   padding-bottom: calc(5rem + env(safe-area-inset-bottom));
 }
@@ -400,10 +464,6 @@
   .projects-grid--horizontal {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-
-  .project-card--vertical .project-media {
-    max-height: 320px;
-  }
 }
 
 @media (min-width: 900px) {
@@ -415,10 +475,6 @@
 @media (min-width: 1100px) {
   .projects-grid--vertical {
     grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-
-  .project-card--vertical .project-media {
-    max-height: 260px;
   }
 }
 
