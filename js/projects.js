@@ -320,7 +320,7 @@ const projects = [
     clientOrder: 2,
     categoria: "Reels",
     formato: "Vertical",
-    ordem: 2,
+    ordem: 5,
     destaque: true,
     descricao:
       "Reel com os principais motivos de bloqueio da Meta no WhatsApp e caminhos para resolver.",
@@ -404,7 +404,7 @@ const projects = [
     titulo: "Vídeo low poly",
     categoria: "Reels",
     formato: "Vertical",
-    ordem: 5,
+    ordem: 2,
     destaque: true,
     descricao: "Vídeo institucional e educativo sobre low poly e animações.", // preencher
     prazo: "Menos de 24h",
