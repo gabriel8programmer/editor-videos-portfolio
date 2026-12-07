@@ -459,6 +459,13 @@
   border-radius: var(--radius-md);
 }
 
+@media (max-width: 899px) {
+  /* Home: no mobile/tablet só os 4 primeiros destaques */
+  .projects-featured .projects-grid > .project-card:nth-child(n + 5) {
+    display: none;
+  }
+}
+
 @media (min-width: 640px) {
   .projects-grid--vertical,
   .projects-grid--horizontal {
@@ -469,6 +476,11 @@
 @media (min-width: 900px) {
   .projects-grid--vertical {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  /* Home: duas fileiras de 4 */
+  .projects-featured .projects-grid--vertical {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 

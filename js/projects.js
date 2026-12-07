@@ -7,7 +7,7 @@
  * 3. Use o ID do YouTube (a parte depois de v= ou youtu.be/)
  * 4. Defina formato: "Vertical" | "Horizontal"
  * 5. Defina `ordem` (menor = aparece primeiro na home / listagens)
- * 6. Defina `destaque: true` para aparecer na home (máx. 4)
+ * 6. Defina `destaque: true` para aparecer na home (máx. 8; no mobile só os 4 primeiros)
  * 7. Se o vídeo ainda não existir, use placeholder: true e videoId: null
  * 8. Preencha descricao/prazo e, se houver, reviewId (js/reviews.js)
  */
@@ -62,7 +62,7 @@ const siteConfig = {
  * @property {"Anúncio"|"Reels"|"YouTube"|"Podcast"|string} categoria
  * @property {"Vertical"|"Horizontal"} formato
  * @property {number} ordem - menor número aparece primeiro
- * @property {boolean} destaque - aparece na home (máx. 4)
+ * @property {boolean} destaque - aparece na home (máx. 8; no mobile só os 4 primeiros)
  * @property {string} descricao  - objetivo do vídeo (quebra de linha natural no card)
  * @property {string|null} [prazo] - ex. "Entregue em 24h"
  * @property {number|string|null} [reviewId] - id em js/reviews.js
@@ -175,7 +175,7 @@ const projects = [
     categoria: "Reels",
     formato: "Vertical",
     ordem: 6,
-    destaque: false,
+    destaque: true,
     descricao: "Divulgação de servidor roleplay de Hogwarts Legacy.",
     prazo: "Entregue em 3h",
     reviewId: null,
@@ -286,7 +286,7 @@ const projects = [
     categoria: "Reels",
     formato: "Vertical",
     ordem: 5,
-    destaque: false,
+    destaque: true,
     descricao: "Reel com IA celebrando 50 mil seguidores no Instagram.",
     prazo: "Entregue entre 3 e 4h",
     reviewId: 1,
@@ -303,7 +303,7 @@ const projects = [
     categoria: "Reels",
     formato: "Vertical",
     ordem: 1,
-    destaque: false,
+    destaque: true,
     descricao:
       "Reel educativo sobre a nova taxa do Google para contas brasileiras e o que muda na prática.",
     prazo: "Entregue em menos de 24h",
@@ -321,7 +321,7 @@ const projects = [
     categoria: "Reels",
     formato: "Vertical",
     ordem: 2,
-    destaque: false,
+    destaque: true,
     descricao:
       "Reel com os principais motivos de bloqueio da Meta no WhatsApp e caminhos para resolver.",
     prazo: "Entregue em menos de 24h",

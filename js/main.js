@@ -424,7 +424,7 @@
     projectById.clear();
     projects.forEach((project) => projectById.set(String(project.id), project));
 
-    const featured = sortByOrdem(projects.filter((p) => p.destaque)).slice(0, 4);
+    const featured = sortByOrdem(projects.filter((p) => p.destaque)).slice(0, 8);
     appendFormatBlocks(featuredRoot, featured, { detailed: false, showTitles: false });
 
     const viewAll = document.getElementById("projects-view-all");
