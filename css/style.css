@@ -424,11 +424,129 @@ h3 {
   100% { left: 10%; }
 }
 
+.hero-layout {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 2.25rem;
+}
+
+.hero:has(.hero-promo) {
+  padding-bottom: 3.5rem;
+}
+
+.hero:has(.hero-promo) .hero-timeline {
+  display: none;
+}
+
 .hero-content {
   position: relative;
   z-index: 1;
-  max-width: 48rem;
-  padding-bottom: 4rem;
+  max-width: 40rem;
+}
+
+.hero-promo {
+  position: relative;
+  width: min(240px, 68vw);
+  margin-inline: auto;
+}
+
+.hero-promo::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 6% -14% 16%;
+  background: radial-gradient(circle, rgba(245, 158, 11, 0.34), transparent 68%);
+  filter: blur(18px);
+}
+
+.hero-promo-stage {
+  position: relative;
+  padding: 7px;
+  border-radius: 32px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.04) 18%, rgba(255, 255, 255, 0.03));
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.45),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.hero-promo-play,
+.hero-promo-embed {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  border-radius: 26px;
+  overflow: hidden;
+  background: #09090b;
+}
+
+.hero-promo-play[hidden],
+.hero-promo-embed[hidden] {
+  display: none;
+}
+
+.hero-promo-play {
+  padding: 0;
+  cursor: pointer;
+}
+
+.hero-promo-play img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-promo-play-icon {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(180deg, transparent 30%, rgba(0, 0, 0, 0.28));
+}
+
+.hero-promo-play-icon svg {
+  width: 68px;
+  height: 68px;
+  padding: 20px 18px 20px 24px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+  color: #09090b;
+  transition: transform 0.2s var(--ease);
+}
+
+.hero-promo-play:hover .hero-promo-play-icon svg,
+.hero-promo-play:focus-visible .hero-promo-play-icon svg {
+  transform: scale(1.05);
+}
+
+.hero-promo-play:focus-visible {
+  box-shadow: none;
+}
+
+.hero-promo-play:focus-visible .hero-promo-play-icon svg {
+  box-shadow: var(--focus), 0 12px 32px rgba(0, 0, 0, 0.4);
+}
+
+.hero-promo-embed iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.hero-promo-caption {
+  margin: 0.85rem 0 0;
+  text-align: center;
+  color: var(--text-faint);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .hero-eyebrow {

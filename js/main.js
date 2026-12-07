@@ -803,12 +803,43 @@
     window.setTimeout(() => openLinkedReview(reviewId), 120);
   }
 
+  /* ---------- Hero: apresentação no YouTube, só depois do play ---------- */
+  function initHeroPromo() {
+    const play = document.querySelector(".hero-promo-play");
+    const embed = document.querySelector(".hero-promo-embed");
+    if (!play || !embed) return;
+
+    play.addEventListener("click", () => {
+      const id = play.dataset.youtubeId;
+      if (!id || embed.dataset.loaded) return;
+
+      const params = new URLSearchParams({
+        autoplay: "1",
+        rel: "0",
+        modestbranding: "1",
+        playsinline: "1",
+      });
+      const iframe = document.createElement("iframe");
+      iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?${params}`;
+      iframe.title = "Apresentação do portfólio Gabriel.Edit";
+      iframe.allow =
+        "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+      iframe.allowFullscreen = true;
+      iframe.referrerPolicy = "strict-origin-when-cross-origin";
+      embed.appendChild(iframe);
+      embed.hidden = false;
+      embed.dataset.loaded = "true";
+      play.hidden = true;
+    });
+  }
+
   /* ---------- Init ---------- */
   setupSiteNav();
   renderContactLinks();
   renderProjects();
   if (isHomePage) renderReviews();
   setupWhatsappFab();
+  initHeroPromo();
   enforceExternalLinkAttrs();
   observeReveals();
   highlightReviewFromHash();

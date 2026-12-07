@@ -32,9 +32,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="./css/style.css?v=31" />
+  <link rel="stylesheet" href="./css/style.css?v=33" />
   <link rel="stylesheet" href="./css/components.css?v=33" />
-  <link rel="stylesheet" href="./css/responsive.css?v=31" />
+  <link rel="stylesheet" href="./css/responsive.css?v=32" />
 
   <script type="application/ld+json">
   {
@@ -120,7 +120,8 @@
         </div>
       </div>
 
-      <div class="container hero-content">
+      <div class="container hero-layout">
+        <div class="hero-content">
         <p class="hero-eyebrow reveal">Editor de vídeo para criadores e marcas</p>
         <!-- Opções de título: a = ativa; b e c ficam comentadas para troca rápida -->
         <h1 id="hero-title" class="hero-title reveal">
@@ -172,6 +173,31 @@
           “Superou o que eu pedi, entrega rápida e profissional.”
           <span class="hero-quote-source">— Cliente 99Freelas</span>
         </p>
+        </div>
+
+        <figure class="hero-promo reveal">
+          <div class="hero-promo-stage">
+            <button
+              type="button"
+              class="hero-promo-play"
+              data-youtube-id="5QHg8mUkarE"
+              aria-label="Reproduzir a apresentação"
+              aria-describedby="hero-promo-caption"
+            >
+              <img
+                src="./assets/images/apresentacao-poster.webp"
+                alt=""
+                width="720"
+                height="1280"
+              />
+              <span class="hero-promo-play-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.5v13l11-6.5L8 5.5z"/></svg>
+              </span>
+            </button>
+            <div class="hero-promo-embed" hidden></div>
+          </div>
+          <figcaption class="hero-promo-caption" id="hero-promo-caption">Apresentação · 30s</figcaption>
+        </figure>
       </div>
     </section>
 
@@ -504,9 +530,9 @@
     </div>
   </div>
 
-  <script src="./js/projects.js?v=36" defer></script>
+  <script src="./js/projects.js?v=37" defer></script>
   <script src="./js/reviews.js?v=32" defer></script>
   <script src="./js/video-player.js?v=24" defer></script>
-  <script src="./js/main.js?v=31" defer></script>
+  <script src="./js/main.js?v=32" defer></script>
 </body>
 </html>

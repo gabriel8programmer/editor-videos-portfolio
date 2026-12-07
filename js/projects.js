@@ -303,7 +303,7 @@ const projects = [
     categoria: "Reels",
     formato: "Vertical",
     ordem: 1,
-    destaque: true,
+    destaque: false,
     descricao:
       "Reel educativo sobre a nova taxa do Google para contas brasileiras e o que muda na prática.",
     prazo: "Entregue em menos de 24h",
@@ -413,6 +413,21 @@ const projects = [
     videoType: "youtube",
     videoId: "khEDPNQnMJ0",
     tools: ["Blender"],
+  },
+  {
+    id: 22,
+    titulo: "Portfólio de web designer",
+    categoria: "Anúncio",
+    formato: "Vertical",
+    ordem: 1,
+    destaque: true,
+    descricao: "Motion para apresentar um portfólio de web design.",
+    prazo: null,
+    reviewId: null,
+    thumbnail: "/assets/images/portfolio-web-designer.webp",
+    videoType: "youtube",
+    videoId: "XsGKaYNKDs4",
+    tools: ["Remotion"],
   },
 ];
 
