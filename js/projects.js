@@ -26,8 +26,9 @@ const siteConfig = {
   contact: {
     /** Só dígitos, com DDI (ex.: 5561999999999) */
     whatsappNumber: "5561995815904",
-    email: "gabriel8webprogrammer@gmail.com",
+    email: "gabrieledit.studio@gmail.com",
     freelas99Url: "https://www.99freelas.com.br/user/Gabriel-programmer",
+    instagramUrl: "https://www.instagram.com/gabrieledit.studio/",
     whatsappQuoteMessage:
       "Olá Gabriel, vi seu portfólio e quero orçar uma edição de vídeo",
     /** Preencha quando tiver o perfil */

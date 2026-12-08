@@ -893,6 +893,17 @@ h3 {
   box-shadow: 0 8px 20px rgba(59, 130, 246, 0.18);
 }
 
+.footer-social-link--instagram {
+  color: #e1306c;
+  background: rgba(225, 48, 108, 0.12);
+  border-color: rgba(225, 48, 108, 0.28);
+}
+
+.footer-social-link--instagram:hover {
+  background: rgba(225, 48, 108, 0.2);
+  box-shadow: 0 8px 20px rgba(225, 48, 108, 0.18);
+}
+
 .footer-social-link--freelas99 {
   background: rgba(0, 174, 239, 0.1);
   border-color: rgba(0, 174, 239, 0.28);

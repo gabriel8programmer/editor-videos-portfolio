@@ -27,11 +27,13 @@
     const email = String(c.email || "").replace(/^mailto:/i, "").trim();
     const freelas99Url = c.freelas99Url || c.freelas99 || "";
     const workanaUrl = c.workanaUrl || c.workana || "";
+    const instagramUrl = c.instagramUrl || c.instagram || "";
     return {
       whatsappNumber: number,
       email,
       freelas99Url,
       workanaUrl,
+      instagramUrl,
       whatsappQuoteMessage: c.whatsappQuoteMessage || "",
       whatsappUrl: number ? `https://wa.me/${number}` : "",
       emailUrl: email ? `mailto:${email}` : "",
@@ -176,6 +178,7 @@
   const contactIcons = {
     whatsapp: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.15 6.4 2.15 11.84c0 1.96.55 3.8 1.5 5.38L2 22l4.95-1.6a9.86 9.86 0 0 0 5.09 1.4h.01c5.46 0 9.89-4.4 9.89-9.84C21.94 6.4 17.5 2 12.04 2zm5.75 14.07c-.24.67-1.4 1.23-1.93 1.31-.5.07-1.13.1-1.82-.11-.42-.13-.96-.31-1.65-.6-2.9-1.26-4.79-4.2-4.93-4.4-.14-.19-1.17-1.56-1.17-2.98 0-1.42.74-2.12 1-2.41.26-.29.57-.36.76-.36h.55c.17 0 .4-.07.63.48.24.56.82 2 .89 2.14.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.37-.43.5-.14.14-.29.29-.12.56.17.28.74 1.22 1.59 1.97 1.1.97 2.02 1.27 2.3 1.41.29.14.45.12.62-.07.17-.19.71-.83.9-1.11.19-.28.38-.24.64-.14.26.1 1.65.78 1.93.92.28.14.47.21.54.33.07.12.07.69-.17 1.36z"/></svg>`,
     email: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 7 9-7"/></svg>`,
+    instagram: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8A3.6 3.6 0 0 0 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6A3.6 3.6 0 0 0 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg>`,
     workana: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 17 8.5 7l3.5 7 3.5-7L20 17"/><path d="M6.5 13h4M13.5 13h4"/></svg>`
   };
 
@@ -205,6 +208,15 @@
       container.appendChild(emailLink);
     }
 
+    if (container && contact.instagramUrl) {
+      const instagramLink = document.createElement("a");
+      instagramLink.className = "contact-secondary-link contact-secondary-link--instagram";
+      instagramLink.href = contact.instagramUrl;
+      instagramLink.innerHTML = `${contactIcons.instagram}<span>@gabrieledit.studio</span>`;
+      markExternalLink(instagramLink);
+      container.appendChild(instagramLink);
+    }
+
     if (container && contact.freelas99Url) {
       const freelasLink = document.createElement("a");
       freelasLink.className = "contact-secondary-link contact-secondary-link--freelas99";
@@ -217,6 +229,7 @@
     const footerItems = [
       { key: "whatsapp", label: "WhatsApp", href: buildWhatsAppUrl(contact.whatsappQuoteMessage) },
       { key: "email", label: "E-mail", href: contact.emailUrl },
+      { key: "instagram", label: "Instagram", href: contact.instagramUrl },
       { key: "freelas99", label: "99Freelas", href: contact.freelas99Url },
     ];
 
