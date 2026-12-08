@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100" role="img" aria-labelledby="title">
+  <title id="title">Gabriel.Edit — símbolo G e play</title>
+  <g fill="none" stroke="#F59E0B" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M76 23 A36 36 0 1 0 86 50 H76"/>
+  </g>
+  <path fill="#F59E0B" d="M42 34 Q39 32 39 36V64Q39 68 42 66L65 52Q68 50 65 48Z"/>
+</svg>

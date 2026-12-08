@@ -833,8 +833,45 @@
     });
   }
 
+  /* ---------- Tema claro / escuro ---------- */
+  function setupThemeToggle() {
+    const toggle = document.getElementById("theme-toggle");
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+
+    function currentTheme() {
+      const attr = document.documentElement.getAttribute("data-theme");
+      return attr === "light" ? "light" : "dark";
+    }
+
+    function applyTheme(theme) {
+      const next = theme === "light" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      try {
+        localStorage.setItem("theme", next);
+      } catch (_) {
+        /* ignore */
+      }
+      if (metaTheme) {
+        const styles = getComputedStyle(document.documentElement);
+        metaTheme.setAttribute("content", styles.getPropertyValue("--theme-meta").trim() || (next === "light" ? "#f4f4f5" : "#09090b"));
+      }
+      if (toggle) {
+        toggle.setAttribute(
+          "aria-label",
+          next === "light" ? "Alternar para tema escuro" : "Alternar para tema claro"
+        );
+      }
+    }
+
+    applyTheme(currentTheme());
+    toggle?.addEventListener("click", () => {
+      applyTheme(currentTheme() === "light" ? "dark" : "light");
+    });
+  }
+
   /* ---------- Init ---------- */
   setupSiteNav();
+  setupThemeToggle();
   renderContactLinks();
   renderProjects();
   if (isHomePage) renderReviews();
