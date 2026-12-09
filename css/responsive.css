@@ -3,10 +3,7 @@
    ========================================================================== */
 
 @media (max-width: 480px) {
-  .brand-logo {
-    height: 28px;
-  }
-
+  .brand-logo,
   .footer-brand .brand-logo {
     height: 34px;
   }
