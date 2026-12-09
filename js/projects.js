@@ -25,7 +25,7 @@ const siteConfig = {
    */
   contact: {
     /** Só dígitos, com DDI (ex.: 5561999999999) */
-    whatsappNumber: "5561995815904",
+    whatsappNumber: "556191487545",
     email: "gabrieledit.studio@gmail.com",
     freelas99Url: "https://www.99freelas.com.br/user/Gabriel-programmer",
     instagramUrl: "https://www.instagram.com/gabrieledit.studio/",
